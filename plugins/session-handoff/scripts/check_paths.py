@@ -30,6 +30,7 @@ import re
 import subprocess
 import sys
 from pathlib import Path
+from urllib.parse import unquote
 
 EXTENSIONS = set(
     "md mdx py js mjs cjs ts tsx jsx json jsonl yml yaml toml sh bash zsh sql sqlx "
@@ -77,8 +78,9 @@ def candidates(text):
             for word in line.split():
                 yield number, word, "fence"
             continue
-        for target in re.findall(r"\]\(\s*<?([^)>\s]+)>?[^)]*\)", line):
-            yield number, target, "link"
+        for spaced, plain in re.findall(r"\]\(\s*(?:<([^>]+)>|([^)\s]+))[^)]*\)", line):
+            # A link writes a space as %20; the file name does not.
+            yield number, unquote(spaced or plain), "link"
         line = re.sub(r"\[([^\]]*)\]\([^)]*\)", r" \1 ", line)
         for span in re.findall(r"`([^`]+)`", line):
             words = span.split()

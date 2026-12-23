@@ -119,6 +119,16 @@ describe("check_paths.py", () => {
     assert.match(r.out, /1 found/);
   });
 
+  it("reads a link whose path has a space in it, encoded or in angle brackets", () => {
+    const repo = newRepo("paths-link-space", { ...seed, "docs/my notes.md": "x\n" });
+    const ok = prompt(repo, "See [a](docs/my%20notes.md) and [b](<docs/my notes.md>).");
+    assert.equal(ok.status, 0, ok.out);
+    assert.match(ok.out, /1 found, 0 missing/);
+    const bad = prompt(repo, "See [a](docs/my%20notes.md) and [b](<docs/gone notes.md>).");
+    assert.equal(bad.status, 1, bad.out);
+    assert.match(bad.out, /MISSING .*docs\/gone notes\.md/);
+  });
+
   it("names the committed file a shortened path probably meant", () => {
     const repo = newRepo("paths-near", { ...seed, "pkg/core/run.py": "1\n" });
     const r = prompt(repo, "Open `core/run.py`.");
@@ -274,6 +284,36 @@ describe("check_on_main.py", () => {
     const r = run("check_on_main.py", repo, [landed]);
     assert.equal(r.status, 1, r.out);
     assert.match(r.out, /GONE +new\.txt/);
+  });
+
+  it("orders a rebase merge by ancestry when every commit has the same second", () => {
+    const { repo } = cloned("main-same-second");
+    const start = git(repo, "rev-parse", "HEAD");
+    ENV.GIT_AUTHOR_DATE = ENV.GIT_COMMITTER_DATE = "2026-01-01T00:00:00Z";
+    try {
+      for (const word of ["first", "second", "third"]) commit(repo, { "b.txt": `the ${word} version\n` });
+    } finally {
+      delete ENV.GIT_AUTHOR_DATE;
+      delete ENV.GIT_COMMITTER_DATE;
+    }
+    git(repo, "push", "-q", "origin", "main");
+    const range = `${start}..${git(repo, "rev-parse", "HEAD")}`;
+    const held = run("check_on_main.py", repo, [range]);
+    assert.equal(held.status, 0, held.out);
+    // Back to your own first commit: the later two are lost.
+    push(repo, { "b.txt": "the first version\n" });
+    const lost = run("check_on_main.py", repo, [range]);
+    assert.equal(lost.status, 1, lost.out);
+  });
+
+  it("says it could not check a commit whose parent a shallow clone left out", () => {
+    const { repo, origin } = cloned("main-shallow-src");
+    squashMerge(repo, mine);
+    const shallow = join(TMP, "main-shallow");
+    git(TMP, "clone", "-q", "--depth", "1", `file://${origin}`, shallow);
+    const r = run("check_on_main.py", shallow, ["HEAD"]);
+    assert.equal(r.status, 3, r.out);
+    assert.match(r.out, /shallow/);
   });
 
   it("a deletion that was undone fails; a later commit of yours is not a loss", () => {

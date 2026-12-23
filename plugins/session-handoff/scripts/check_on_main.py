@@ -88,8 +88,10 @@ def expand(specs):
             commits += found
         else:
             commits.append(out("rev-parse", "--verify", f"{spec}^{{commit}}").strip())
-    # Oldest first, so that a later commit of yours overrides an earlier one.
-    return out("rev-list", "--no-walk=sorted", "--reverse", *commits).split()
+    # Oldest first, so that a later commit of yours overrides an earlier one. Ordered by
+    # ancestry, not by date: a rebase merge stamps all its commits with the same second.
+    wanted = set(commits)
+    return [c for c in out("rev-list", "--topo-order", "--reverse", *commits).split() if c in wanted]
 
 
 def touched(commits):
@@ -97,6 +99,8 @@ def touched(commits):
     changes = {}
     for commit in commits:
         parents = out("rev-list", "--parents", "-n", "1", commit).split()[1:]
+        if not parents and "\nparent " in out("cat-file", "commit", commit).split("\n\n", 1)[0]:
+            raise CouldNotCheck(f"the parent of {commit[:10]} is not in this shallow clone: run git fetch --unshallow")
         before = parents[0] if parents else EMPTY_TREE
         names = out("diff", "--name-only", "--no-renames", "-z", before, commit).split("\0")
         for path in filter(None, names):
