@@ -27,5 +27,5 @@ The exemption is for self-assigned severity, never for external codes.
 
 | Code | Meaning |
 |---|---|
-| AD | Accepted Fully |
-| RJ | Rejected by underwriter |
+| OK | Approved in full |
+| RJ | Rejected by reviewer |

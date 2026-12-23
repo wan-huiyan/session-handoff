@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Label audit (session-handoff Phase 0) — loose mode, blocking with escape hatch.
 
-Scans markdown file(s) for code -> human-label mapping tables (e.g. Salesforce
+Scans markdown file(s) for code -> human-label mapping tables (e.g. CRM
 status codes, HTTP-status legends, enum descriptions) and flags every table row
 that does not carry one of the inline provenance tags:
 
