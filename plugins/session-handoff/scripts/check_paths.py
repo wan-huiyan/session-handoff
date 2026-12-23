@@ -15,7 +15,8 @@ not have it. A missing path that ends like a committed one gets that one named.
 Not checked, and listed as such: URLs, placeholders (<name>, N+1, *, $VAR),
 slash commands and web routes, branch names, a name with no folder (`notes.md`,
 `config/`) that is nowhere in the repository, and any line marked "(new)",
-"(to be created)", "(deleted)" or "(removed)".
+"(to be created)", "(deleted)" or "(removed)". On a line marked "(not committed)",
+"(uncommitted)" or "(untracked)" a path must exist here but need not be in a commit.
 
 exit 0  every path found
 exit 1  at least one path is missing or not committed
@@ -40,6 +41,7 @@ EXTENSIONS = set(
 )
 KNOWN_NAMES = {"Makefile", "Dockerfile", "LICENSE", "Procfile", "Gemfile", "Rakefile"}
 PLANNED_RE = re.compile(r"\((?:new|to be created|to create|will be created|deleted|removed)\)", re.I)
+LEFT_OUT_RE = re.compile(r"\((?:not committed|uncommitted|untracked)\)", re.I)
 PLACEHOLDER_RE = re.compile(r"[<>{}*$]|\.\.\.|…|N\+1|NNN|(?<![A-Za-z])N_|_N(?![A-Za-z])|YYYY|XXX")
 GIT_SHOW_RE = re.compile(r"git\s+(?:-C\s+\S+\s+)?show\s+([^\s:`]+):([^\s`'\")]+)")
 FENCE_RE = re.compile(r"^\s*(`{3,}|~{3,})")
@@ -70,6 +72,9 @@ def candidates(text):
         if PLANNED_RE.search(line):
             for token in re.findall(r"`([^`]+)`", line):
                 yield number, token, "planned"
+            for word in re.sub(r"`[^`]*`", " ", line).split():
+                if classify(clean(word), "bare", None) == "path":
+                    yield number, word, "planned"
             continue
         for rev, path in GIT_SHOW_RE.findall(line):
             yield number, f"{rev}:{path.rstrip('.,;')}", "git-show"
@@ -238,7 +243,10 @@ def check_file(path, root, use_git, tracked):
         if use_git and (where == root or root in where.parents):
             rel = where.relative_to(root).as_posix()
             if rel != "." and git(root, "cat-file", "-e", f"HEAD:{rel}").returncode != 0:
-                uncommitted.append((line, token))
+                if LEFT_OUT_RE.search(text_lines[line - 1]):
+                    skipped.append((line, token, "exists here, line marked as not committed"))
+                else:
+                    uncommitted.append((line, token))
     if not (found or missing) and could_not is None:
         could_not = "no paths found, so nothing was checked"
     return missing, uncommitted, skipped, found, could_not

@@ -3,7 +3,8 @@
 Standing preferences of the skill's author. Each one applies only when its tool
 or folder is present, so on another machine most of them are skipped. When one
 does apply, it is part of the run, and the final table says "ran" or
-"skipped: reason" for it.
+"skipped: reason" for it. "Installed" means the skill is in this session's skill
+list, or its folder is under `~/.claude/skills/` or `~/.claude/plugins/cache/`.
 
 | Preference | Applies when | Detail |
 |---|---|---|

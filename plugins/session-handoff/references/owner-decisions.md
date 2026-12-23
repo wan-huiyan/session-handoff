@@ -35,6 +35,10 @@
     work is blocked on the owner's ticks — rather than restating the questions,
     which creates two places for the answer to land.
 
+    **No page, because `promptback` was not found?** Then ask the question in your
+    final message, and write it in full, in one line, in the handoff and in the
+    prompt's "only the owner can" section, with what it blocks.
+
     **The one case for skipping (and then SAY so, in the handoff and the summary).**
     A next-session prompt is for carrying *forward-looking work* across a session
     boundary. If the session closed its stream and you would NOT recommend a concrete

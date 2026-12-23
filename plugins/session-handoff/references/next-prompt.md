@@ -25,7 +25,9 @@
     - **Anything in the prompt that is a QUESTION FOR THE OWNER does not belong in
       the prompt at all** — see step 17b. A next-session prompt is executed by an
       agent; a decision the owner has to make blocks that agent and rots while it
-      waits.
+      waits. Do say what is being waited on: link the page that asks it, or, with no
+      page, write the question in one line under "only the owner can" with what it
+      blocks. "PR #7 is held for the owner" does not tell the next session why.
 
 18. **Write parallel session prompts** when upcoming work can be split into independent streams
 

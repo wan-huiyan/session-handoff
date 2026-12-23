@@ -157,6 +157,27 @@ describe("check_paths.py", () => {
     assert.match(r.out, /NOT COMMITTED .*notes\/scratch\.md/);
   });
 
+  it("lets a line say a leftover file is not committed, but only if the file is there", () => {
+    const repo = newRepo("paths-left-out", seed);
+    write(repo, "src/scratch.py", "x\n");
+    const ok = prompt(repo, "`src/app.py`. Left over: `src/scratch.py` (not committed).");
+    assert.equal(ok.status, 0, ok.out);
+    assert.match(ok.out, /not checked .*src\/scratch\.py .*marked as not committed/);
+    const gone = prompt(repo, "`src/app.py`. Left over: `src/gone.py` (not committed).");
+    assert.equal(gone.status, 1, gone.out);
+    assert.match(gone.out, /MISSING .*src\/gone\.py/);
+    const other = prompt(repo, "Left over: `src/app.py` (not committed).\nRead `src/scratch.py`.");
+    assert.equal(other.status, 1, other.out);
+    assert.match(other.out, /NOT COMMITTED .*src\/scratch\.py/);
+  });
+
+  it("lists a path on a marked line when it is written without backticks", () => {
+    const repo = newRepo("paths-marked-bare", seed);
+    const r = prompt(repo, "`src/app.py`.\nCreate src/later.py (new).");
+    assert.equal(r.status, 0, r.out);
+    assert.match(r.out, /not checked .*src\/later\.py/);
+  });
+
   it("lists what it does not check instead of failing or hiding it", () => {
     const repo = newRepo("paths-skips", seed);
     const r = prompt(repo, [

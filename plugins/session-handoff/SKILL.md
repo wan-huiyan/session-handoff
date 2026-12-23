@@ -82,7 +82,10 @@ A session with no memory of yours must be able to run it. Put in it:
 - the priority tasks, with specific instructions and the files to start from
 - what only the owner can do, or "nothing"
 
-No "see above". No open question for the owner: a prompt is run by an agent
+No "see above". An open question for the owner is never a task here, because an
+agent runs the prompt. Write the question itself, in one line, under what only the
+owner can do, with what it blocks, or link the tick-box page that asks it. "Settle
+PR #7" is not a question. Ask it in your final message too
 (`references/owner-decisions.md`).
 
 If you would not recommend any concrete next task, write no prompt, and say so in
@@ -145,8 +148,9 @@ else echo "path check: SKIPPED, script not found"; fi
 ```
 
 - **Path check** exit 1: fix each path, or mark its line `(new)` for a file the
-  next session will create, `(deleted)` for one you removed. Exit 3 means it
-  could not check: say that.
+  next session will create, `(deleted)` for one you removed, `(not committed)` for
+  a leftover you name but leave out of git. Never use that last one on a file the
+  next session has to open. Exit 3 means it could not check: say that.
 - **Label audit** exit 1: a table maps codes to meanings with no source. Tag each
   row `[verified: path:line]` or `[HYPOTHESIS]`.
 
@@ -201,7 +205,8 @@ cold-start check (step 5), doc lint, usage record, explainer page. Write
 "skipped: reason" where one did not run.
 
 **End with the prompt's repo-relative path, alone in a fenced block**, so it can
-be pasted into a new session. Run `ls` on it first.
+be pasted into a new session. Run `ls` on it first. In the line above the block,
+give the full path of the folder to start that session in.
 
 ```
 docs/handoffs/session_N+1_prompt.md
