@@ -8,12 +8,14 @@ link, or as a bare word with a slash and a file extension. `file.py:12` is check
 as `file.py`. `git show <rev>:<path>` is checked against that revision.
 
 Paths are read from the repository root, then from the folder of the file that
-names them. A file that exists here but is in no commit fails too: the next
-session, in another checkout, will not have it.
+names them, then from any folder a `cd` in the file names. A file that exists
+here but is in no commit fails too: the next session, in another checkout, will
+not have it. A missing path that ends like a committed one gets that one named.
 
 Not checked, and listed as such: URLs, placeholders (<name>, N+1, *, $VAR),
-slash commands, branch names, and any line marked "(new)", "(to be created)",
-"(deleted)" or "(removed)".
+slash commands and web routes, branch names, a name with no folder (`notes.md`,
+`config/`) that is nowhere in the repository, and any line marked "(new)",
+"(to be created)", "(deleted)" or "(removed)".
 
 exit 0  every path found
 exit 1  at least one path is missing or not committed
@@ -80,6 +82,9 @@ def candidates(text):
         line = re.sub(r"\[([^\]]*)\]\([^)]*\)", r" \1 ", line)
         for span in re.findall(r"`([^`]+)`", line):
             words = span.split()
+            if len(words) > 1 and spaced_path(words):
+                yield number, span, "code"
+                continue
             # `python3 scripts/run.py --x` is a command: look at each word of it.
             for word in words:
                 yield number, word, "code" if len(words) == 1 else "fence"
@@ -87,6 +92,19 @@ def candidates(text):
             yield number, word, "bare"
     if fence:
         yield 0, "", "unclosed"
+
+
+def spaced_path(words):
+    """True when a backticked span reads as one path with spaces in it."""
+    # A lone "-" is part of a file name; "-x" and "--flag" mean a command.
+    if any(w.startswith("-") and len(w) > 1 for w in words) or "/" not in words[0]:
+        return False
+    if words[0].startswith(("~/", "/")):
+        return True
+    # `scripts/run.sh input.csv` is a command: its first word is already a file.
+    last = words[-1].rsplit(".", 1)[-1].lower()
+    first_is_file = words[0].rsplit(".", 1)[-1].lower() in EXTENSIONS
+    return last in EXTENSIONS and not first_is_file
 
 
 def clean(token):
@@ -99,7 +117,7 @@ def clean(token):
     return token
 
 
-def classify(token, how, root):
+def classify(token, how, root, line=""):
     """Return 'path', or the reason this token is not checked, or None (not a path)."""
     if not token or token.startswith("-") or "=" in token:
         return None
@@ -109,20 +127,26 @@ def classify(token, how, root):
     extension = name.rsplit(".", 1)[1].lower() if "." in name.lstrip(".") else ""
     has_slash = "/" in token
     looks_file = extension in EXTENSIONS or name in KNOWN_NAMES
-    if PLACEHOLDER_RE.search(token):
+    if PLACEHOLDER_RE.search(token) or (has_slash and token.endswith(("-", "_"))):
         return "placeholder" if (has_slash or looks_file) else None
+    if token.startswith("refs/"):
+        return "git ref"
     if how == "bare":
         return "path" if has_slash and extension in EXTENSIONS else None
     if how == "link":
         return "path"
     if "@" in token or "(" in token:
         return None
-    if token.startswith("/") and token.count("/") == 1 and not extension:
-        return "slash command or route"
+    if token.startswith("/") and not extension:
+        # `/reports` and `/api/items` are routes; `/Users/me/project` is a folder.
+        if token.count("/") == 1 or not Path("/", token.split("/")[1]).is_dir():
+            return "slash command or route"
     if looks_file:
         return "path"
     if not has_slash:
         return None
+    if not token.endswith("/") and re.search(r"\bbranch(es)?\b", line, re.I):
+        return "branch name"
     # A trailing slash says "folder"; a branch name never ends with one.
     if token.endswith("/") or token.startswith(("/", "~/", "./", "../")) or (root / token.split("/")[0]).is_dir():
         return "path"
@@ -139,6 +163,18 @@ def locate(token, bases):
     return None
 
 
+def find_by_name(token, root, tracked):
+    name = token.rstrip("/")
+    if token.endswith("/"):
+        for path in tracked:
+            parts = path.split("/")[:-1]
+            if name in parts:
+                return root.joinpath(*parts[: parts.index(name) + 1])
+        return None
+    matches = [t for t in tracked if t.rsplit("/", 1)[-1] == name]
+    return root / matches[0] if matches else None
+
+
 def check_file(path, root, use_git, tracked):
     """Return (missing, uncommitted, skipped, found, could_not)."""
     try:
@@ -148,6 +184,7 @@ def check_file(path, root, use_git, tracked):
     if not text.strip():
         return [], [], [], 0, "file is empty"
     missing, uncommitted, skipped, seen = [], [], [], set()
+    text_lines = text.split("\n")
     found = 0
     could_not = None
     bases = [root, Path(path).resolve().parent]
@@ -172,7 +209,7 @@ def check_file(path, root, use_git, tracked):
         if how == "planned":
             skipped.append((line, token, "line marked as not there yet, or deleted"))
             continue
-        kind = classify(token, how, root)
+        kind = classify(token, how, root, text_lines[line - 1])
         if kind is None or token in seen:
             continue
         seen.add(token)
@@ -180,16 +217,20 @@ def check_file(path, root, use_git, tracked):
             skipped.append((line, token, kind))
             continue
         where = locate(token, bases)
-        # A bare file name such as `settings.json` may live anywhere in the repository.
-        if where is None and "/" not in token:
-            matches = [t for t in tracked if t.rsplit("/", 1)[-1] == token]
-            where = root / matches[0] if matches else None
+        # A name with no folder (`settings.json`, `config/`) may live anywhere.
+        name_only = "/" not in token.rstrip("/")
+        if where is None and name_only:
+            where = find_by_name(token, root, tracked)
         if where is None:
             # `origin/main` and `feat/login.v2` are refs, not files.
-            if use_git and git(root, "rev-parse", "--verify", "--quiet", token).returncode == 0:
+            refs = (token, f"origin/{token}")
+            if use_git and any(git(root, "rev-parse", "--verify", "--quiet", r).returncode == 0 for r in refs):
                 skipped.append((line, token, "git ref"))
+            elif name_only:
+                skipped.append((line, token, "name only, not found in this repository"))
             else:
-                missing.append((line, token))
+                near = [t for t in tracked if t.endswith("/" + token)]
+                missing.append((line, f"{token}  (did you mean {near[0]}?)" if near else token))
             continue
         found += 1
         if use_git and (where == root or root in where.parents):

@@ -35,7 +35,8 @@ Asked only to consolidate, or what the current state is? Read
 `references/consolidate.md` and do that. Otherwise do the eight steps in order. The `references/` files hold the detail. They are
 part of the skill: when a row of the table in step 4 matches, read that file and
 do what it says. Report each matched row as **ran** or **skipped: reason**. A step
-that did not run is never written up as clean.
+that did not run is never written up as clean. Step numbers inside `references/`
+(17, 24c, 25a) are an older, longer numbering; each file's title says which it holds.
 
 ## 1. See what happened
 
@@ -96,7 +97,7 @@ Check each condition. "When" says which step of this run it belongs to.
 |---|---|---|
 | `references/buckets.md` | the session made a decision, procedure, finding, schema change, review or client file | step 2 |
 | `references/handoff-doc.md` | a reviewer or review panel ran | step 2 |
-| `references/memory-and-lessons.md` | the project has `memory/`, you learned something, or the user corrected you | step 2 |
+| `references/memory-and-lessons.md` | **always**: scan for lessons, update the sessions archive and memory index (create `memory/` if missing) | step 2 |
 | `references/tracker.md` | the repo keeps a tracker, ledger, roadmap or prompt index | step 2, again after the last merge |
 | `references/follow-up-issues.md` | there are new follow-ups this session will not finish | step 2 |
 | `references/next-prompt.md` | the next work splits into streams, or you are unsure whether to write a prompt | step 3 |
@@ -109,7 +110,7 @@ Check each condition. "When" says which step of this run it belongs to.
 | `references/commit-and-merge.md` | the branch was already squash-merged, or the PR holds only handoff documents | step 6 |
 | `references/freshness-checks.md` | **always**: the doc lint reports its own skip. Also if a `SKILL.md` changed | after step 6 |
 | `references/usage-record.md` | always report it; write it if `~/.claude/usage-tracking/` exists | after step 6 |
-| `references/improve-skills.md` | you used any other skill this session | after step 6 |
+| `references/improve-skills.md` | you used any skill this session, this one included | after step 6 |
 | `references/closing-checks.md` | a PR merged, or step 7 reports a problem | step 7 |
 | `references/summary-table.md` | **always** | step 8 |
 | `references/examples.md` | you want a worked example or the list of common mistakes | any |

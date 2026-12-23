@@ -99,7 +99,8 @@ describe("check_paths.py", () => {
     ["a fenced command", "```bash\npython3 src/gone.py\n```"],
     ["a bare path", "Start at src/gone.py today."],
     ["a directory", "Look in `src/gone_dir/`."],
-    ["a top-level folder", "Look in `gone_dir/`."],
+    ["a path with a space in it", "Read `docs/gone notes.md`."],
+    ["a two-level route-like folder on disk", "See `docs/gone/deeper`."],
     ["an extensionless file", "Run `src/gone-tool`."],
     ["git show of a path that is not there", "`git show HEAD:src/gone.py`"],
   ]) {
@@ -110,6 +111,33 @@ describe("check_paths.py", () => {
       assert.match(r.out, /MISSING .*gone/);
     });
   }
+
+  it("finds a committed path with a space in it", () => {
+    const repo = newRepo("paths-space", { ...seed, "docs/my notes - v2.md": "x\n" });
+    const r = prompt(repo, "Read `docs/my notes - v2.md`.");
+    assert.equal(r.status, 0, r.out);
+    assert.match(r.out, /1 found/);
+  });
+
+  it("names the committed file a shortened path probably meant", () => {
+    const repo = newRepo("paths-near", { ...seed, "pkg/core/run.py": "1\n" });
+    const r = prompt(repo, "Open `core/run.py`.");
+    assert.equal(r.status, 1, r.out);
+    assert.match(r.out, /did you mean pkg\/core\/run\.py\?/);
+  });
+
+  it("does not read a planned branch, a web route or a bare name elsewhere as a missing file", () => {
+    const repo = newRepo("paths-false-alarms", seed);
+    const r = prompt(repo, [
+      "`src/app.py`. Work on a new branch `docs/s15-cleanup`.",
+      "The route `/api/items`, a memory file `MEMORY.md`, a folder `shots/`, ref `refs/heads/old`.",
+      "Files named `docs/decisions/0001-`.",
+    ].join("\n"));
+    assert.equal(r.status, 0, r.out);
+    for (const why of ["branch name", "route", "name only", "git ref", "placeholder"]) {
+      assert.ok(r.out.includes(why), `${why} should be listed:\n${r.out}`);
+    }
+  });
 
   it("fails on a file that exists here but is in no commit", () => {
     const repo = newRepo("paths-untracked", seed);

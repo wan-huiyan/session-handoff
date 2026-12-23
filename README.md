@@ -86,7 +86,7 @@ Both are MIT-licensed and worth reading. This is from their files as of
 
 | | [mattpocock/skills `handoff`](https://github.com/mattpocock/skills/blob/688f28b/skills/productivity/handoff/SKILL.md) | [softaworks/agent-toolkit `session-handoff`](https://github.com/softaworks/agent-toolkit/tree/3027f20/skills/session-handoff) | this skill |
 |---|---|---|---|
-| Size | a few short paragraphs | one file plus four scripts | a core plus reference files and scripts |
+| Size | a few short paragraphs | one skill file, reference files, four scripts and evals | a core plus reference files and scripts |
 | Where the handoff goes | the system temp folder | `.claude/handoffs/` | `docs/handoffs/`, committed |
 | Secrets | asks the model to redact them | scans for them | no check |
 | Resuming later | tells the next agent to re-check state | staleness score and resume checklist | no resume flow |
@@ -186,7 +186,8 @@ hook in a genuine emergency with `git push --no-verify` (the server gate still a
 
 ## History
 
-Changes by version are in [CHANGELOG.md](CHANGELOG.md).
+Changes by version are in [CHANGELOG.md](CHANGELOG.md). Why the longer steps
+exist is in [docs/design-notes.md](docs/design-notes.md).
 
 ## License
 
