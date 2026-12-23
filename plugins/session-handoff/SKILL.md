@@ -31,7 +31,8 @@ that the merged work is still on `main`.
 
 ## How to run it
 
-Do the eight steps in order. The `references/` files hold the detail. They are
+Asked only to consolidate, or what the current state is? Read
+`references/consolidate.md` and do that. Otherwise do the eight steps in order. The `references/` files hold the detail. They are
 part of the skill: when a row of the table in step 4 matches, read that file and
 do what it says. Report each matched row as **ran** or **skipped: reason**. A step
 that did not run is never written up as clean.

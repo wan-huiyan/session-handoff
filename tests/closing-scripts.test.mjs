@@ -8,7 +8,7 @@
 import { describe, it, before, after } from "node:test";
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { mkdtempSync, mkdirSync, writeFileSync, rmSync } from "node:fs";
+import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, cpSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { resolve, dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -282,5 +282,62 @@ describe("check_on_main.py", () => {
     const landed = squashMerge(repo, { "img.bin": "a\0b\n" });
     push(repo, { "img.bin": "a\0c\n" });
     assert.equal(run("check_on_main.py", repo, [landed]).status, 3);
+  });
+});
+
+// ---------------------------------------------------------------------------
+
+describe("SKILL.md steps 5 and 7, executed on a plugin install", () => {
+  const PLUGIN = resolve(SCRIPTS, "..");
+  const fence = (name) => {
+    const all = [...readFileSync(join(PLUGIN, "SKILL.md"), "utf-8").matchAll(/```bash\n([\s\S]*?)```/g)];
+    const found = all.map((m) => m[1]).filter((code) => code.includes(name));
+    assert.equal(found.length, 1, `expected one bash block that runs ${name}`);
+    return found[0].slice(found[0].indexOf("FOS="));
+  };
+
+  /** A HOME where the skill is only in the plugin cache, and a repo with a remote. */
+  function setup(label) {
+    const home = join(TMP, `${label}-home`);
+    cpSync(PLUGIN, join(home, ".claude/plugins/cache/mkt/session-handoff/9.9.9"), { recursive: true });
+    const repo = newRepo(label, {
+      "docs/handoffs/session_1_handoff.md": "Done: `app.py`.\n",
+      "docs/handoffs/session_2_prompt.md": "Start at `app.py`.\n",
+      "app.py": "print(1)\n",
+    });
+    git(TMP, "clone", "-q", "--bare", repo, join(TMP, `${label}.git`));
+    git(repo, "remote", "add", "origin", join(TMP, `${label}.git`));
+    return { home, repo };
+  }
+
+  const bash = (code, { home, repo }) => {
+    const env = { ...ENV, HOME: home };
+    delete env.CLAUDE_PLUGIN_ROOT;
+    const r = spawnSync("bash", ["-c", code], { cwd: repo, env, encoding: "utf-8", timeout: 60000 });
+    return r.stdout + r.stderr;
+  };
+
+  it("step 5 finds both scripts and runs them on the two documents", () => {
+    const code = fence("check_paths.py")
+      .replace("session_N_handoff", "session_1_handoff")
+      .replace("session_N+1_prompt", "session_2_prompt");
+    const out = bash(code, setup("fence-five"));
+    assert.match(out, /label audit: exit 0/, out);
+    assert.match(out, /path check: ok\npath check: exit 0/, out);
+    assert.doesNotMatch(out, /SKIPPED/);
+  });
+
+  it("step 7 finds its script and compares the merged commit with main", () => {
+    const code = fence("check_on_main.py").replace("<merge-commit> [<merge-commit> ...]", "HEAD");
+    const out = bash(code, setup("fence-seven"));
+    assert.match(out, /on-main check: ok/, out);
+  });
+
+  it("with no skill installed, both steps say SKIPPED", () => {
+    const { repo } = setup("fence-none");
+    const home = join(TMP, "fence-none-empty-home");
+    mkdirSync(home, { recursive: true });
+    assert.match(bash(fence("check_paths.py"), { home, repo }), /path check: SKIPPED/);
+    assert.match(bash(fence("check_on_main.py"), { home, repo }), /on-main check: SKIPPED/);
   });
 });
