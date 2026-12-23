@@ -108,7 +108,7 @@ Check each condition. "When" says which step of this run it belongs to.
 | `references/cheaper-model.md` | the next session will run on a cheaper model | step 3 |
 | `references/consolidate.md` | 3+ handoff documents exist, or the user asks to consolidate | before the commit |
 | `references/recap.md` | the session found something a non-specialist would care about, or shipped something a user can see | page before the commit, chat recap last |
-| `references/owner-extras.md` | `~/.claude/usage-tracking/` exists, or an explainer-page or tick-box decision-page skill is installed | read at step 2 |
+| `references/owner-extras.md` | `~/.claude/usage-tracking/` exists, or an explainer-page or tick-box decision-page skill is in this session's skill list or under `~/.claude` | read at step 2 |
 | `references/label-audit.md` | the label audit in step 5 does not exit 0 | step 5 |
 | `references/commit-and-merge.md` | the branch was already squash-merged, or the PR holds only handoff documents | step 6 |
 | `references/freshness-checks.md` | **always**: the doc lint reports its own skip. Also if a `SKILL.md` changed | after step 6 |
