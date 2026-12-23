@@ -33,7 +33,13 @@ const PLUGIN_DIR = resolve(ROOT, "plugins/session-handoff");
 const RESOLVER = resolve(PLUGIN_DIR, "scripts/resolve_dep.sh");
 const AUDIT = resolve(PLUGIN_DIR, "scripts/skill_freshness_audit.py");
 const SKILL_MD_PATH = resolve(PLUGIN_DIR, "SKILL.md");
-const skillMd = existsSync(SKILL_MD_PATH) ? readFileSync(SKILL_MD_PATH, "utf-8") : null;
+const REF_DIR = resolve(PLUGIN_DIR, "references");
+// The skill's instructions are SKILL.md plus the reference files it sends the model to.
+// Lints read all of them, so text that moves out of the core is still checked.
+const DOC_PATHS = [SKILL_MD_PATH, ...readdirSync(REF_DIR).sort().map((f) => join(REF_DIR, f))];
+const skillDocs = DOC_PATHS.map((p) => readFileSync(p, "utf-8")).join("\n");
+const freshnessMd = readFileSync(join(REF_DIR, "freshness-checks.md"), "utf-8");
+const summaryMd = readFileSync(join(REF_DIR, "summary-table.md"), "utf-8");
 
 // This repo's OWN plugin name. Its scripts legitimately fall back to
 // $HOME/.claude/skills/session-handoff/ after CLAUDE_PLUGIN_ROOT; only
@@ -87,16 +93,16 @@ function runResolver(home, plugin = "dep", relpath = "scripts/r.py") {
 
 /** The fenced bash block belonging to step 24, so prose elsewhere can't satisfy assertions. */
 function step24Fence() {
-  const start = skillMd.indexOf("24. **Doc freshness reverse-lint**");
+  const start = freshnessMd.indexOf("24. **Doc freshness reverse-lint**");
   assert.ok(start !== -1, "could not locate step 24 heading");
-  const fenceStart = skillMd.indexOf("```bash", start);
+  const fenceStart = freshnessMd.indexOf("```bash", start);
   assert.ok(fenceStart !== -1, "could not locate step 24 bash fence");
-  const fenceEnd = skillMd.indexOf("```", fenceStart + 7);
+  const fenceEnd = freshnessMd.indexOf("```", fenceStart + 7);
   assert.ok(fenceEnd !== -1, "unterminated step 24 bash fence");
-  return skillMd.slice(fenceStart + 7, fenceEnd);
+  return freshnessMd.slice(fenceStart + 7, fenceEnd);
 }
 
-/** Every ```bash fence in SKILL.md, with comment lines stripped.
+/** Every ```bash fence in SKILL.md and references/, with comment lines stripped.
  *  The lints used to look only at step 24's fence, so the plainest possible
  *  reintroduction of a defect one step later — in 24b — was invisible. Comments are
  *  stripped so a fence may still WARN about a pattern it must not USE. */
@@ -104,7 +110,7 @@ function allBashFences() {
   const out = [];
   const re = /```bash\n([\s\S]*?)```/g;
   let m;
-  while ((m = re.exec(skillMd)) !== null) {
+  while ((m = re.exec(skillDocs)) !== null) {
     out.push({
       index: m.index,
       raw: m[1],
@@ -287,7 +293,7 @@ describe("SKILL.md — step 24 lint", () => {
   });
 
   it("no step prescribes logging a bare ': not installed'", () => {
-    const offenders = skillMd
+    const offenders = skillDocs
       .split("\n")
       .map((line, n) => ({ line, n: n + 1 }))
       .filter(({ line }) => /log\s+"[^"]*:\s*not installed/i.test(line));
@@ -299,7 +305,7 @@ describe("SKILL.md — step 24 lint", () => {
   });
 
   it("the reverse-lint summary row admits a skipped state", () => {
-    const row = skillMd.split("\n").find((l) => /^\|.*Doc-freshness reverse-lint/.test(l));
+    const row = summaryMd.split("\n").find((l) => /^\|.*Doc-freshness reverse-lint/.test(l));
     assert.ok(row, "expected a reverse-lint row in the summary table");
     // Must ENUMERATE skipped as a fillable option, not merely mention the word:
     // the row is the menu the model picks from, and it previously offered only
@@ -586,6 +592,11 @@ describe("skip reasons are specific, not just present", () => {
 // These lints cover EVERY bash fence, not just step 24's. Scoping them to one step
 // meant the plainest reintroduction of either defect, one step later, was invisible.
 describe("SKILL.md — lints across every fence", () => {
+  it("the lints are reading fences, not an empty list", () => {
+    // Every lint below passes on zero fences. Ten is below the number that ship today.
+    assert.ok(allBashFences().length >= 10, `only ${allBashFences().length} bash fences found`);
+  });
+
   it("no fence uses HEAD~N as a revision, in any spelling", () => {
     // Comment lines are stripped first, so a fence may still warn about HEAD~N while
     // not using it. The previous pattern required `..` to follow immediately, so
