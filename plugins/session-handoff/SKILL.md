@@ -172,9 +172,9 @@ documents is reviewed by an agent and squash-merged
 ## 7. Check the merged work is still on main
 
 A green, merged PR is not proof that your work survived: a later merge from a
-stale tree can delete or roll back files with no conflict. Run this **after the
-last merge of the session**, giving it the merge commit of every PR this session
-merged.
+stale tree can delete or roll back files, with or without a conflict. Run this
+**after the last merge of the session**, giving it the merge commit of every PR
+this session merged.
 
 ```bash
 gh pr list --state merged --limit 30 --json number,mergedAt,mergeCommit \
@@ -193,7 +193,8 @@ else echo "on-main check: SKIPPED, script not found"; fi
 
 Exit 0: every file holds your change. Exit 1: restore what is missing from the
 last commit that had it (never `git revert` the other PR), and tell the other
-sessions (`references/closing-checks.md`). Exit 3: it could not check, for
+sessions. `references/closing-checks.md` has the two commands that show how it was
+lost: run them before you write the cause down. Exit 3: it could not check, for
 example the fetch failed. Report that, not "clean". Nothing merged yet: report
 "skipped: no PR merged".
 

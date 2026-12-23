@@ -112,6 +112,18 @@
     legitimate work, and reverting it destroys everything merged since: the same
     failure aimed the other way.
 
+    **Check how it was lost before you write the cause down.** The commit on the
+    other branch and the merge that landed it are different suspects:
+
+    ```bash
+    git show <commit-on-the-other-branch> -- <file>          # did it change your lines at all?
+    git merge-tree --write-tree <merge>^1 <merge>^2          # exit 1: it conflicted, and the merge chose a side
+    ```
+
+    The second needs git 2.38 and a real merge commit; a squash merge has one
+    parent, so read `git show <squash-commit> -- <file>` instead. If you did not
+    check, write "lost by PR #N, how is not checked".
+
     **Then tell the other sessions.** Losses are per-session and invisible to
     everyone else; the ones belonging to a session that has already wrapped are
     found by nobody. Send a short broadcast with a copy-pasteable `git cat-file -e`
