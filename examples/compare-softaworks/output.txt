@@ -1,0 +1,28 @@
+$ python3 validate_handoff.py .claude/handoffs/handoff.md     # softaworks
+
+============================================================
+Handoff Validation Report
+============================================================
+File: .claude/handoffs/handoff.md
+
+Quality Score: 95/100 - Excellent - Ready for handoff
+============================================================
+
+[PASS] No TODO placeholders remaining
+
+[PASS] All required sections complete
+
+[PASS] No potential secrets detected
+
+[WARN] 1 referenced file(s) not found:
+       - src/settings.py
+
+============================================================
+Verdict: READY for handoff
+exit 0
+
+$ python3 check_paths.py --no-git .claude/handoffs/handoff.md   # this repo
+MISSING        .claude/handoffs/handoff.md:7  src/settings.py
+.claude/handoffs/handoff.md: 0 found, 1 missing, 0 not committed, 0 not checked
+path check: FAILED
+exit 1

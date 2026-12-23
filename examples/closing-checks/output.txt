@@ -1,0 +1,11 @@
+$ python3 check_paths.py docs/handoffs/session_2_prompt.md
+MISSING        docs/handoffs/session_2_prompt.md:1  src/settings.py
+docs/handoffs/session_2_prompt.md: 1 found, 1 missing, 0 not committed, 0 not checked
+path check: FAILED
+exit 1
+
+$ python3 check_on_main.py <merge commit of the export PR>
+GONE         src/export.py  (not on the branch)
+1 file(s) compared with origin/main at 23de1b143a
+on-main check: FAILED
+exit 1

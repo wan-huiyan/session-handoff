@@ -117,10 +117,10 @@
       remembered list — `grep -rn '"version"\|^version:'` the repo and read its manifest
       test. In THIS repo it is five places: `plugins/<skill>/SKILL.md` frontmatter,
       `plugins/<skill>/.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json`,
-      `package.json`, and the newest `## Version History` entry in `README.md`.
-      `tests/manifest-consistency.test.mjs` enforces all five — the README entry is the
+      `package.json`, and the newest `## Version History` entry in `CHANGELOG.md`.
+      `tests/manifest-consistency.test.mjs` enforces all five — the CHANGELOG entry is the
       one that gets forgotten, and it grew its own check because bumping the manifests
-      without the README reads to a user as "that fix isn't in my version".
+      without the changelog reads to a user as "that fix isn't in my version".
     - **That repo's own gates ran** — for this one, `npm test` (also enforced by the
       `.githooks/pre-push` hook and the `test-gate` status check).
 
