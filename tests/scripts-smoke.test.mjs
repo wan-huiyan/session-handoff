@@ -29,6 +29,8 @@ const SCRIPT_NAMES = [
   "session_metrics.py",
   "skill_freshness_audit.py",
   "sessionstart_handoff_context.py",
+  "check_paths.py",
+  "check_on_main.py",
 ];
 
 // resolve_dep.sh is a shell script with a positional contract rather than argparse,
