@@ -54,6 +54,8 @@
       them even if it reads nothing else.
     - **Does every path, function and line number in it resolve?** You verified
       them when you wrote it; verify again if anything merged since.
+      `scripts/check_paths.py` (step 5 in `SKILL.md`) checks the paths; function
+      names and line numbers are still yours to check.
     - **Does it say what only the owner can do**, separately from what the
       session can — even when the answer is "nothing"? Saying "nothing here
       needs you" is itself load-bearing information.
@@ -79,6 +81,10 @@
     reads what is there and cannot know what should be. So this must be an explicit
     step, and it must run **last** — after the final merge of the session, because
     anything merging after you re-checks nothing.
+
+    `scripts/check_on_main.py <merge-commit> ...` (step 7 in `SKILL.md`) does
+    passes 1 and 2 below for every file your merged PRs touched. Pass 3 is still
+    yours when the repo keeps a ledger: the script compares lines, not records.
 
     Three passes, in order — each catches what the previous cannot:
 

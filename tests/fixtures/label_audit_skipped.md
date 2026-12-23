@@ -9,5 +9,5 @@ The predecessor handoff shipped this fabricated table:
 
 | Code | Meaning |
 |---|---|
-| AD | Accepted Fully |
-| RJ | Rejected by underwriter |
+| OK | Approved in full |
+| RJ | Rejected by reviewer |

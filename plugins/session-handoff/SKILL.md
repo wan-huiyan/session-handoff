@@ -15,59 +15,194 @@ triggers:
   - "start here document"
 ---
 
-# Session Handoff v1.22 — Bucket-aware + reverse-lint + skill-freshness + issue emission + review-findings audit + show-and-tell
+# Session Handoff
 
-Comprehensive end-of-session knowledge capture with built-in cross-session
-consolidation. Ensures nothing is lost between sessions and produces a single
-source of truth when multiple handoffs accumulate.
-
-**v1.9 alignment with memory-hygiene v3.3**: session output is dispatched across
-the canonical **7-bucket docs/ taxonomy** — not just `docs/handoffs/`. At the end of
-the workflow, invokes `doc-freshness-reverse-lint` and a **skill-freshness audit**
-against any memory or SKILL.md files touched this session to surface stale normative
-guidance, and emits the future-to-do plan's follow-up items as **GitHub issues** so
-nothing relies on a future session re-reading the handoff to act on them.
-
-Counterpart skill: **memory-hygiene v3.3** cleans Claude's persistent memory +
-audits project `docs/` against the same taxonomy. Run memory-hygiene after
-10+ sessions or when `docs/` has drifted.
+End a work session so the next one can start from a single prompt: write the
+handoff, write the next prompt, check that every path in them exists, and check
+that the merged work is still on `main`.
 
 ## When to use
 
 - End of any non-trivial work session (3+ tasks completed)
 - User says "wrap up", "hand over", "create handoff", or similar
-- Before context window approaches limits
-- After parallel sessions complete and you need one "start here" document
+- Before the context window approaches its limit
+- After parallel sessions, when you need one "start here" document
 - User says "consolidate", "what's the current state"
 
-## Edge cases
+## How to run it
 
-- **No git repo:** Skip git log and branch status steps. Note this in the handoff doc.
-- **No `memory/` directory:** Create it. Initialize `lessons.md` and `sessions_archive.md`.
-- **No `docs/` directory:** Create `docs/handoffs/` and `docs/plans/`.
-- **First session (no prior handoffs):** Skip consolidation. Write session_1_handoff.md.
-- **Single handoff exists:** Skip consolidation — it only adds value with 3+ handoffs.
-- **Handoff docs use different naming:** Scan for `session*handoff*` and `*_handoff.md` patterns.
+Do the eight steps in order. The `references/` files hold the detail. They are
+part of the skill: when a row of the table in step 4 matches, read that file and
+do what it says. Report each matched row as **ran** or **skipped: reason**. A step
+that did not run is never written up as clean.
 
-## The Checklist (execute in order)
+## 1. See what happened
 
-| File | Covers |
-|---|---|
-| `references/buckets.md` | Sorting session output into the docs/ buckets (steps 5-13) |
-| `references/label-audit.md` | Label audit (Phase 0) |
-| `references/handoff-doc.md` | The handoff document (steps 1-2), with the review findings table |
-| `references/memory-and-lessons.md` | Lessons, memory files and the sessions archive (steps 3-4, 15-16, 23) |
-| `references/tracker.md` | Project tracker and prompt index (steps 14 and 25d) |
-| `references/follow-up-issues.md` | Follow-up items as GitHub issues |
-| `references/next-prompt.md` | The next-session prompt and parallel prompts (steps 17-18) |
-| `references/owner-decisions.md` | Questions only the owner can answer (step 17b) |
-| `references/commit-and-merge.md` | Commit, pull request and merge (steps 19-22) |
-| `references/freshness-checks.md` | Doc and skill freshness checks (steps 24 and 24b) |
-| `references/usage-record.md` | Session usage record (steps 24c and 24d) |
-| `references/improve-skills.md` | Improve the skills you used (step 24e) |
-| `references/closing-checks.md` | Closing checks and the final path (steps 25, 25c, 26, 26a) |
-| `references/consolidate.md` | Consolidate 3+ handoffs (Phase 5) |
-| `references/recap.md` | Explainer page and chat recap (Phase 6) |
-| `references/summary-table.md` | Final summary table |
-| `references/examples.md` | Anti-patterns, tips and a worked example |
-| `references/composability.md` | Inputs, outputs, dependencies and scope |
+```bash
+git log --oneline --since="today" | head -30
+git status --short
+```
+
+No git repo: skip the git parts and say so in the handoff. No `docs/` or
+`memory/` folder: create `docs/handoffs/`, `docs/plans/`, `memory/lessons.md`
+and `memory/sessions_archive.md`. First session: write `session_1_handoff.md`.
+Existing handoffs may be named differently: look for `session*handoff*` and
+`*_handoff.md`.
+
+## 2. Write the handoff
+
+`docs/handoffs/session_N_handoff.md`:
+
+1. What was completed, with PR numbers, test counts and key figures
+2. What remains, in priority order, with file paths
+3. Blockers and open issues: what is stuck, what is waiting, what failed
+4. Key decisions: Decision | Resolution | Rationale
+5. Files modified
+6. Branch status
+7. Review findings. **Required if a reviewer or review panel ran**; leave the
+   section out if none did (`references/handoff-doc.md` has the table)
+
+The handoff is one of seven `docs/` folders: decisions, runbooks, analysis,
+references, reviews, handoffs, deliverables. Put each other piece of output in its
+own folder and link to it from the handoff (`references/buckets.md`). Then update
+`docs/plans/future_sessions_plan.md`: mark done items, add new ones.
+
+## 3. Write the next prompt
+
+`docs/handoffs/session_N+1_prompt.md`, **whenever there is any next work at
+all**. If one already exists, read it against what this session learned and edit
+it. Naming an old prompt is not preparing one.
+
+A session with no memory of yours must be able to run it. Put in it:
+
+- the two or three documents to read first, and the findings that frame the work
+- what is done, what is blocked, and why the next task matters
+- the priority tasks, with specific instructions and the files to start from
+- what only the owner can do, or "nothing"
+
+No "see above". No open question for the owner: a prompt is run by an agent
+(`references/owner-decisions.md`).
+
+If you would not recommend any concrete next task, write no prompt, and say so in
+the handoff and in your final message. If the session still has plenty of room
+and the next task is small, do it now instead.
+
+## 4. Run the steps that match
+
+Check each condition. "When" says which step of this run it belongs to.
+
+| Read | When it matches | When |
+|---|---|---|
+| `references/buckets.md` | the session made a decision, procedure, finding, schema change, review or client file | step 2 |
+| `references/handoff-doc.md` | a reviewer or review panel ran | step 2 |
+| `references/memory-and-lessons.md` | the project has `memory/`, you learned something, or the user corrected you | step 2 |
+| `references/tracker.md` | the repo keeps a tracker, ledger, roadmap or prompt index | step 2, again after the last merge |
+| `references/follow-up-issues.md` | there are new follow-ups this session will not finish | step 2 |
+| `references/next-prompt.md` | the next work splits into streams, or you are unsure whether to write a prompt | step 3 |
+| `references/owner-decisions.md` | something only the owner can answer | step 3 |
+| `references/cheaper-model.md` | the next session will run on a cheaper model | step 3 |
+| `references/consolidate.md` | 3+ handoff documents exist, or the user asks to consolidate | before the commit |
+| `references/recap.md` | the session found something a non-specialist would care about, or shipped something a user can see | page before the commit, chat recap last |
+| `references/owner-extras.md` | `~/.claude/usage-tracking/` exists, or an explainer-page or tick-box decision-page skill is installed | read at step 2 |
+| `references/label-audit.md` | the label audit in step 5 does not exit 0 | step 5 |
+| `references/commit-and-merge.md` | the branch was already squash-merged, or the PR holds only handoff documents | step 6 |
+| `references/freshness-checks.md` | **always**: the doc lint reports its own skip. Also if a `SKILL.md` changed | after step 6 |
+| `references/usage-record.md` | always report it; write it if `~/.claude/usage-tracking/` exists | after step 6 |
+| `references/improve-skills.md` | you used any other skill this session | after step 6 |
+| `references/closing-checks.md` | a PR merged, or step 7 reports a problem | step 7 |
+| `references/summary-table.md` | **always** | step 8 |
+| `references/examples.md` | you want a worked example or the list of common mistakes | any |
+| `references/composability.md` | a sibling skill or tool is missing | any |
+
+## 5. Commit, then check the two documents
+
+Commit code first, then documents. Name the paths; never `git add -A`. If you are
+on `main`, branch first (`feat/sN-description`, or `docs/` for documents only).
+If this branch's PR is already merged (`gh pr list --head <branch> --state
+merged`), do not add to it: read `references/commit-and-merge.md`.
+
+Then run this on the committed files. A file that is only in your working copy
+fails the path check, because the next session will not have it.
+
+```bash
+FOS="${CLAUDE_PLUGIN_ROOT:+${CLAUDE_PLUGIN_ROOT}/scripts/find_own_script.sh}"
+[ -f "$FOS" ] || FOS="$HOME/.claude/skills/session-handoff/scripts/find_own_script.sh"
+[ -f "$FOS" ] || FOS="$(find -L "$HOME/.claude/plugins/cache" -mindepth 5 -maxdepth 5 \
+    -path '*/session-handoff/*/scripts/find_own_script.sh' 2>/dev/null \
+  | awk -F/ '{print $(NF-2)"\t"$0}' | sort -V -k1,1 | tail -1 | cut -f2-)"
+
+HANDOFF="docs/handoffs/session_N_handoff.md"   # your real file names
+PROMPT="docs/handoffs/session_N+1_prompt.md"   # set to "" if you wrote none
+
+if S="$(sh "$FOS" label_audit.py)"; then
+  python3 "$S" "$HANDOFF" ${PROMPT:+"$PROMPT"}; echo "label audit: exit $?"
+else echo "label audit: SKIPPED, script not found"; fi
+if S="$(sh "$FOS" check_paths.py)"; then
+  python3 "$S" "$HANDOFF" ${PROMPT:+"$PROMPT"}; echo "path check: exit $?"
+else echo "path check: SKIPPED, script not found"; fi
+```
+
+- **Path check** exit 1: fix each path, or mark a file the next session will
+  create with `(new)` on its line. Exit 3 means it could not check: say that.
+- **Label audit** exit 1: a table maps codes to meanings with no source. Tag each
+  row `[verified: path:line]` or `[HYPOTHESIS]`.
+
+Then read the prompt as someone with no memory of this session. Does it carry the
+context, or only the task? Would you have to add "but also read X"? Then X goes in.
+
+## 6. Push and open the pull request
+
+```bash
+git push -u origin <branch-name>
+gh pr create --title "feat(sN): <summary>" --body "<summary, test plan, line counts>"
+```
+
+Use `docs(sN):` for documents only. Leave a PR with code, tests or deploy changes
+open for a person unless the user asked you to merge. A PR holding only handoff
+documents is reviewed by an agent and squash-merged
+(`references/commit-and-merge.md`).
+
+## 7. Check the merged work is still on main
+
+A green, merged PR is not proof that your work survived: a later merge from a
+stale tree can delete or roll back files with no conflict. Run this **after the
+last merge of the session**, giving it the merge commit of every PR this session
+merged.
+
+```bash
+gh pr list --state merged --limit 30 --json number,mergedAt,mergeCommit \
+  --jq '.[] | select(.mergedAt > "<session-start-ISO>") | "\(.number) \(.mergeCommit.oid)"'
+
+FOS="${CLAUDE_PLUGIN_ROOT:+${CLAUDE_PLUGIN_ROOT}/scripts/find_own_script.sh}"
+[ -f "$FOS" ] || FOS="$HOME/.claude/skills/session-handoff/scripts/find_own_script.sh"
+[ -f "$FOS" ] || FOS="$(find -L "$HOME/.claude/plugins/cache" -mindepth 5 -maxdepth 5 \
+    -path '*/session-handoff/*/scripts/find_own_script.sh' 2>/dev/null \
+  | awk -F/ '{print $(NF-2)"\t"$0}' | sort -V -k1,1 | tail -1 | cut -f2-)"
+
+if S="$(sh "$FOS" check_on_main.py)"; then
+  python3 "$S" <merge-commit> [<merge-commit> ...]
+else echo "on-main check: SKIPPED, script not found"; fi
+```
+
+Exit 0: every file holds your change. Exit 1: restore what is missing from the
+last commit that had it (never `git revert` the other PR), and tell the other
+sessions (`references/closing-checks.md`). Exit 3: it could not check, for
+example the fetch failed. Report that, not "clean". Nothing merged yet: report
+"skipped: no PR merged".
+
+## 8. Report
+
+Fill the table in `references/summary-table.md`. These rows are never left blank:
+next-session prompt path, PR-to-card list, own-work check (step 7), prompt
+cold-start check (step 5), doc lint, usage record, explainer page. Write
+"skipped: reason" where one did not run.
+
+**End with the prompt's repo-relative path, alone in a fenced block**, so it can
+be pasted into a new session. Run `ls` on it first.
+
+```
+docs/handoffs/session_N+1_prompt.md
+```
+
+No prompt: put `no next-session prompt: stream closed` in the same block. More
+than one: the first to run goes first, each in its own block.

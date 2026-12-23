@@ -214,7 +214,7 @@
     d["review_findings"] = [
       # severity: P0|P1|P2|P3 · disposition: fixed|documented|rejected|deferred
       {"severity": "P1",
-       "finding": "Client .j2 rendered new negative phrases as 'inconclusive' — contradicted headline",
+       "finding": "Email template printed 'no change' for a real drop — contradicted headline",
        "reviewer_persona": "Correctness Hawk",
        "reviewer_speciality": "voltagent-qa-sec:code-reviewer",
        "disposition": "fixed", "ref": "7ae73a0", "epistemic_label": "[VERIFIED]"},

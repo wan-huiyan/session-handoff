@@ -8,7 +8,7 @@ A typical rich session produces artifacts in 3-5 of these 7 buckets simultaneous
 | # | Bucket | Write here when the session produced... | Filename convention |
 |---|--------|------------------------------------------|---------------------|
 | 1 | `docs/decisions/` | An architectural / methodological choice worth preserving (go/no-go, tradeoff, supersession) | `NNNN-kebab-case.md` (ADR — check for duplicate numbers first) |
-| 2 | `docs/runbooks/` | A new rerun / retrain / operational procedure, or updated steps to an existing one | `<verb>_<noun>.md` (e.g. `retrain_propensity.md`, `rerun_guide.md`) |
+| 2 | `docs/runbooks/` | A new rerun / retrain / operational procedure, or updated steps to an existing one | `<verb>_<noun>.md` (e.g. `retrain_model.md`, `rerun_guide.md`) |
 | 3 | `docs/analysis/` | Findings, investigations, diagnostics, discovery write-ups, exploratory analyses | `analysis_<topic>.md`, `discovery_<topic>.md`, `findings_<topic>.md` |
 | 4 | `docs/references/` | New/updated schema, data dictionary, API ref, project-convention doc | `<system>_reference.md`, `data_dictionary.md`, `<topic>_dictionary.md` |
 | 5 | `docs/reviews/` | Review-panel output, peer review, audit report | `review_<topic>.md`, `<topic>_audit_report.md`, `next_stage_<topic>.md` |
@@ -51,7 +51,7 @@ bucket output rather than duplicating its content.
 10. **`docs/reviews/` — write review-panel or audit output.**
     - Review reports, peer reviews, audit findings produced this session
 
-11. **`docs/handoffs/` — always write session handoff + next prompt (Phase 3 below covers this).**
+11. **`docs/handoffs/` — always write session handoff + next prompt (`SKILL.md` steps 2-3).**
 
 12. **`docs/deliverables/` — record external-facing artifacts.**
     - Client drafts, published outputs, slide decks, PDFs, XLSXs

@@ -1,12 +1,12 @@
 # Session 7 Handoff
 
-Salesforce application status codes observed in the export:
+CRM order status codes observed in the export:
 
 | Code | Meaning |
 |---|---|
-| AD | Accepted Fully |
-| RJ | Rejected by underwriter |
-| WD | Withdrawn by applicant [verified: docs/references/sf_status.md:14] |
+| OK | Approved in full |
+| RJ | Rejected by reviewer |
+| WD | Withdrawn by requester [verified: docs/references/crm_status.md:14] |
 
 ## Key Decisions
 

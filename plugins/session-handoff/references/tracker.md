@@ -4,7 +4,7 @@
     ritual, not the easy ones**
 
     Many repos keep a hand-maintained progress tracker with its own documented
-    wrap-up procedure (DoodleRun: `docs/site/assets/data.js`, seven parts, listed
+    wrap-up procedure (one project: a data file with seven parts, listed
     in that file's own header). **That header IS the checklist — read it and do
     all of it.** A session that ships work without updating the tracker has left
     the repo lying, and the parts people skip are always the same ones.
@@ -73,12 +73,12 @@
     4. **A tracker field that mirrors LIVE state is a copy of something outside
        the repo, and nothing in the repo can check it.** Item 2 is about figures
        a parallel session can rot; this is worse, because no rebase, no
-       validator and no diff can see it. On 2026-08-05 DoodleRun's
-       `meta.deployed_rev` read `doodlerun-00025-lc8` while the live service was
+       validator and no diff can see it. On 2026-08-05 one tracker's
+       deployed-revision field looked current while the live service was
        **two revisions behind main** — so a feature that had merged, shipped to
-       TestFlight and been verified four ways was **unreachable in production**,
+       testers and been verified four ways was **unreachable in production**,
        and the owner found it on his phone in one try. **Check any such field
-       against the thing itself** (`gcloud run services describe`, a `curl` of
+       against the thing itself** (the hosting provider's describe command, a `curl` of
        the deployed endpoint) — never against the repo, which agrees with itself
        by construction.
 

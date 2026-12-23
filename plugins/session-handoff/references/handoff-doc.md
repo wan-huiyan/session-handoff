@@ -18,9 +18,9 @@
 
      | Severity | Finding (one line) | Caught by (persona · speciality) | Disposition |
      |---|---|---|---|
-     | P1 | Client `.j2` rendered new negative phrases as "inconclusive" — contradicted the headline | Correctness Hawk · `voltagent-qa-sec:code-reviewer` | Fixed `7ae73a0` |
-     | P1 | `_mechanism_story` ungated by framing (gap #2) | Architecture Critic · `voltagent-qa-sec:architect-reviewer` | Fixed `7ae73a0` |
-     | P2 | Sign-label bug: P(positive) mislabeled "probability of a negative effect" | Correctness Hawk · `voltagent-qa-sec:code-reviewer` | Fixed `7ae73a0` |
-     | P3 | MIXED override is a 3rd behaviour change | Devil's Advocate · generic | Documented (accepted) |
+     | P1 | Email template printed "no change" for a real drop — contradicted the headline | Correctness Hawk · `voltagent-qa-sec:code-reviewer` | Fixed `7ae73a0` |
+     | P1 | `build_summary` ran without checking its input | Architecture Critic · `voltagent-qa-sec:architect-reviewer` | Fixed `7ae73a0` |
+     | P2 | A probability of success was labelled as a probability of failure | Correctness Hawk · `voltagent-qa-sec:code-reviewer` | Fixed `7ae73a0` |
+     | P3 | The override is a third behaviour change | Devil's Advocate · generic | Documented (accepted) |
 
      Rules: one row per finding the panel **raised** (not just the ones you fixed) — include `Documented`/`Rejected` dispositions so a deferred-but-real concern isn't lost. Cite the fixing commit/PR for `Fixed`. If a finding was caught by multiple reviewers, list the primary + "(+N concur)". If **no** review ran this session, omit the section entirely (don't fabricate a clean-bill row). Pull the data from the review report's Action Items table + `integration_log.jsonl` (disposition/epistemic label) when those exist — don't reconstruct from memory.

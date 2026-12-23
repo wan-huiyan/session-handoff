@@ -37,6 +37,8 @@ ADRs, and optionally a consolidated plan. All files are committed and pushed.
 
 - **Use this skill when** wrapping up a work session or consolidating after parallel sessions
 - **Do NOT use for** mid-session progress updates (just use git commits)
+- **Counterpart:** run `memory-hygiene` after 10+ sessions or when `docs/` has drifted. It cleans
+  persistent memory and audits `docs/` against the same seven folders
 - **Hand off to** `memory-hygiene` for deep memory cleanup beyond what Phase 4 covers, and for
   full `docs/` taxonomy audits / migration branches
 - **Hand off to** `doc-freshness-reverse-lint` (invoked automatically in Phase 4 step 24) for

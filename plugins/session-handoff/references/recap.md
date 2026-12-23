@@ -57,13 +57,13 @@ the chat recap be short and point at the page.
     - Optional: any caveat (e.g. "no visible change but cleaner codebase")
 
 32. **Group by venue, not by PR**, when multiple PRs land on the same page.
-    If three PRs all changed `/drivers`, write one `/drivers` recap section
+    If three PRs all changed `/reports`, write one `/reports` recap section
     summarising the net visible delta — not three sequential sections that
     force the user to mentally compose.
 
-33. **Mention the baker / pipeline run if you ran one.** "Baked payload
+33. **Mention the pipeline run if you ran one.** "Data
     refreshed on `<job-name>` — the new labels are live now, not waiting
-    for the nightly bake." This closes the loop on "did the change
+    for the nightly run." This closes the loop on "did the change
     actually reach my eyes" — without it, the user wonders whether they're
     looking at fresh data.
 
@@ -82,7 +82,7 @@ the chat recap be short and point at the page.
 ```markdown
 ## 🌐 What you'll see in the live dashboard
 
-### <Venue 1, e.g. `/drivers` chevron — `Days Since FAFSA` row>
+### <Venue 1, e.g. `/reports` page — `Signup source` row>
 - **Before:** <what the user used to see>
 - **After:** <what the user sees now>
 - <optional caveat>
@@ -90,7 +90,7 @@ the chat recap be short and point at the page.
 ### <Venue 2 — group multiple related PRs on the same page together>
 ...
 
-### Baker / pipeline run *(only if you ran one)*
+### Pipeline run *(only if you ran one)*
 <job name> succeeded — <what's now live without waiting>.
 
 ### Notes
@@ -103,7 +103,7 @@ the chat recap be short and point at the page.
 - ❌ Listing PR numbers + commit SHAs as the structure (that's the handoff doc's job)
 - ❌ Quoting class names, function names, or SQL — user doesn't care
 - ❌ "We shipped 4 PRs" with no per-PR what-they'll-see — useless
-- ❌ Skipping the baker / pipeline run note when one was triggered
+- ❌ Skipping the pipeline run note when one was triggered
 - ❌ Manufacturing user-visible prose for internal-only sessions
 
 **Good signal:** the recap reads like release notes for someone who didn't

@@ -3,12 +3,12 @@
 ### Phase 0: Label audit (loose mode, blocking-with-escape-hatch)
 
 Before emitting any handoff doc that contains code → human-label tables (e.g.
-`AD — Accepted Fully` Salesforce status codes, HTTP-status legends, enum
+`OK — Approved in full` CRM status codes, HTTP-status legends, enum
 descriptions), run the label audit. This is the **author-side gate** that
 prevents the "predecessor handoff fabricates semantic labels" failure mode
-(see `~/.claude/lessons.md` L-S109b-1 and `axioms.md` § Authoritative Labels).
+(a label remembered instead of looked up, then copied into the next document).
 
-**Run after Phase 1 Step 2 (handoff doc draft) and before any other phase.**
+**Run it on the drafted handoff and next prompt, before you push.** Step 5 in `SKILL.md` runs it for you.
 
 ```bash
 # Resolve the bundled script across ALL THREE roots. A plugin install creates neither

@@ -16,8 +16,8 @@
       the handoff as "the obvious first move" — as a numbered step, with its inputs.
       Anything left as "whoever picks this up should scope X" belongs to nobody.
     - **Verify the paths and recipes you put in it.** A prompt is executed by
-      someone who trusts it. (2026-08-04: a handoff asserted "every card carries the
-      funnel's placement" in five documents; the card carried no such thing, and the
+      someone who trusts it. (2026-08-04: a handoff asserted "every card carries its
+      placement label" in five documents; the card carried no such thing, and the
       builder stripped it on purpose. The claim survived because nobody ran it.)
     - **Multiple live prompts?** Say which is FIRST and why, and mark any whose
       premise the session moved.
@@ -33,13 +33,13 @@
     them into separate prompts that can run simultaneously on separate branches.
 
     **File overlap check:** For each task, list the files it will modify. If the sets are disjoint
-    (e.g., `_feature_common/` + `dataform/` vs `cr_client_dashboard/` only), they're safe to parallelize.
+    (e.g., `shared/features/` + `pipelines/` vs `dashboard/` only), they're safe to parallelize.
 
     **Naming convention:** `session_N+1_prompt.md` (primary) + `session_N+1b_[topic]_prompt.md` (parallel).
-    Use a short descriptive suffix like `_insight_card_redesign` or `_cleanup`.
+    Use a short descriptive suffix like `_card_redesign` or `_cleanup`.
 
     **Each parallel prompt must include:**
-    - Its own branch name (e.g., `feat/s71-distance-v6` vs `feat/s71b-insight-redesign`)
+    - Its own branch name (e.g., `feat/s71-search-v2` vs `feat/s71b-card-redesign`)
     - A "Parallel session" section naming the other stream + confirming no file overlap
     - Any shared prerequisites (e.g., "merge PR #N first, then branch from main")
     - Its own guardrails (test count, deploy restrictions)

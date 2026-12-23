@@ -63,10 +63,10 @@ describe("bundled scripts", () => {
       ]);
       assert.equal(res.status, 1, `expected exit 1, got ${res.status}`);
       assert.match(res.stdout, /BLOCKED/);
-      assert.match(res.stdout, /Accepted Fully/, "must print the offending row");
-      assert.match(res.stdout, /Rejected by underwriter/);
+      assert.match(res.stdout, /Approved in full/, "must print the offending row");
+      assert.match(res.stdout, /Rejected by reviewer/);
       // The tagged row is not a violation
-      assert.doesNotMatch(res.stdout, /Withdrawn by applicant/);
+      assert.doesNotMatch(res.stdout, /Withdrawn by requester/);
     });
 
     it("passes (exit 0) when every row is tagged", () => {
@@ -83,13 +83,13 @@ describe("bundled scripts", () => {
       // frontmatter hatch — and that hatch waives the WHOLE file, including
       // real legends further down. So the fixture carries both, and the two
       // assertions below are the point: the severity rows are silent, the
-      // Salesforce row is not.
+      // CRM row is not.
       const res = runPy("label_audit.py", [
         resolve(FIXTURES, "label_audit_severity.md"),
       ]);
       assert.equal(res.status, 1, `expected exit 1 (stdout: ${res.stdout})`);
       // The real code legend still blocks.
-      assert.match(res.stdout, /Accepted Fully/, "a real code legend must still block");
+      assert.match(res.stdout, /Approved in full/, "a real code legend must still block");
       // None of the severity rows may be reported.
       for (const finding of [
         /ungated funnel/,
@@ -129,7 +129,7 @@ describe("bundled scripts", () => {
       assert.equal(violations.length, 2);
       assert.deepEqual(
         violations.map((v) => v.code).sort(),
-        ["AD", "RJ"]
+        ["OK", "RJ"]
       );
       assert.ok(violations.every((v) => Number.isInteger(v.line) && v.line > 0));
     });

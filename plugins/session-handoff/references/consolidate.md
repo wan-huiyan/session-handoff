@@ -1,5 +1,8 @@
 # Consolidate 3+ handoffs (Phase 5)
 
+With one handoff, or in a first session, skip consolidation: it only adds value
+with 3 or more.
+
 ### Phase 5: Consolidate (when 3+ handoffs exist)
 
 This phase runs automatically when 3+ handoff docs are detected, or when the user
