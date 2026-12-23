@@ -12,7 +12,8 @@ names them. A file that exists here but is in no commit fails too: the next
 session, in another checkout, will not have it.
 
 Not checked, and listed as such: URLs, placeholders (<name>, N+1, *, $VAR),
-slash commands, branch names, and any line marked "(new)" or "(to be created)".
+slash commands, branch names, and any line marked "(new)", "(to be created)",
+"(deleted)" or "(removed)".
 
 exit 0  every path found
 exit 1  at least one path is missing or not committed
@@ -35,7 +36,7 @@ EXTENSIONS = set(
     "svelte astro j2 plist gradle".split()
 )
 KNOWN_NAMES = {"Makefile", "Dockerfile", "LICENSE", "Procfile", "Gemfile", "Rakefile"}
-PLANNED_RE = re.compile(r"\((?:new|to be created|to create|will be created)\)", re.I)
+PLANNED_RE = re.compile(r"\((?:new|to be created|to create|will be created|deleted|removed)\)", re.I)
 PLACEHOLDER_RE = re.compile(r"[<>{}*$]|\.\.\.|…|N\+1|NNN|(?<![A-Za-z])N_|_N(?![A-Za-z])|YYYY|XXX")
 GIT_SHOW_RE = re.compile(r"git\s+(?:-C\s+\S+\s+)?show\s+([^\s:`]+):([^\s`'\")]+)")
 FENCE_RE = re.compile(r"^\s*(`{3,}|~{3,})")
@@ -122,7 +123,8 @@ def classify(token, how, root):
         return "path"
     if not has_slash:
         return None
-    if token.startswith(("/", "~/", "./", "../")) or (root / token.split("/")[0]).is_dir():
+    # A trailing slash says "folder"; a branch name never ends with one.
+    if token.endswith("/") or token.startswith(("/", "~/", "./", "../")) or (root / token.split("/")[0]).is_dir():
         return "path"
     return "branch name or other slash word" if how == "code" else None
 
@@ -168,7 +170,7 @@ def check_file(path, root, use_git, tracked):
             continue
         token = clean(raw)
         if how == "planned":
-            skipped.append((line, token, "marked as not yet created"))
+            skipped.append((line, token, "line marked as not there yet, or deleted"))
             continue
         kind = classify(token, how, root)
         if kind is None or token in seen:

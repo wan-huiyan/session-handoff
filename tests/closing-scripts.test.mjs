@@ -99,6 +99,7 @@ describe("check_paths.py", () => {
     ["a fenced command", "```bash\npython3 src/gone.py\n```"],
     ["a bare path", "Start at src/gone.py today."],
     ["a directory", "Look in `src/gone_dir/`."],
+    ["a top-level folder", "Look in `gone_dir/`."],
     ["an extensionless file", "Run `src/gone-tool`."],
     ["git show of a path that is not there", "`git show HEAD:src/gone.py`"],
   ]) {
@@ -123,10 +124,10 @@ describe("check_paths.py", () => {
     const r = prompt(repo, [
       "`src/app.py`, https://example.com/a/b.md, `docs/handoffs/session_<N>_prompt.md`,",
       "`/session-handoff`, branch `feat/s13-limits`, `meta.deployed_rev`, e.g. 1.2.3.",
-      "Create `src/later.py` (new).",
+      "Create `src/later.py` (new). Dropped `src/old.py` (deleted).",
     ].join("\n"));
     assert.equal(r.status, 0, r.out);
-    for (const token of ["placeholder", "slash command", "feat/s13-limits", "not yet created"]) {
+    for (const token of ["placeholder", "slash command", "feat/s13-limits", "not there yet, or deleted", "src/old.py"]) {
       assert.ok(r.out.includes(token), `${token} should be listed:\n${r.out}`);
     }
   });

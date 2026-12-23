@@ -143,8 +143,9 @@ if S="$(sh "$FOS" check_paths.py)"; then
 else echo "path check: SKIPPED, script not found"; fi
 ```
 
-- **Path check** exit 1: fix each path, or mark a file the next session will
-  create with `(new)` on its line. Exit 3 means it could not check: say that.
+- **Path check** exit 1: fix each path, or mark its line `(new)` for a file the
+  next session will create, `(deleted)` for one you removed. Exit 3 means it
+  could not check: say that.
 - **Label audit** exit 1: a table maps codes to meanings with no source. Tag each
   row `[verified: path:line]` or `[HYPOTHESIS]`.
 
