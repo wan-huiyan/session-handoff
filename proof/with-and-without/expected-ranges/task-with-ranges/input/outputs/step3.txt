@@ -1,0 +1,4 @@
+$ python3 jobs/check_consent.py build/deduped.csv
+rows checked: 4781
+rows with an empty consent field: 0
+result: OK

@@ -1,0 +1,5 @@
+$ python3 jobs/send_weekly.py --table subscribers_v2 --dry-run
+recipients: 4781
+suppressed addresses among recipients: 0
+emails sent: 0 (dry run)
+took 14m 02s

@@ -1,0 +1,5 @@
+$ python3 jobs/dedupe.py build/export.csv
+duplicate addresses removed: 31
+rows kept: 4781
+written: build/deduped.csv
+note: python 3.12 DeprecationWarning from csv helper (datetime.utcnow)
