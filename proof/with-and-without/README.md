@@ -29,8 +29,17 @@ Each score is the average of three runs, each marked by two markers. With three 
 - `answers/`: all answers, named by model, side and run
 - `marks.csv`: every score from both markers
 
-To rebuild `write-the-handoff/task/input/repo/`, run `git clone repo.bundle repo` inside `input/`, then copy the contents of `not-committed/` into it.
-The same works in `start-from-the-handoff/task/`.
+To rebuild the project the agents saw, run this inside `input/` of either test:
+
+```bash
+git clone --bare repo.bundle origin.git
+git clone origin.git repo
+cd repo
+for b in main feat/mailer fix/overdue-query; do git branch "$b" "origin/$b"; done
+cp -R ../not-committed/. .
+```
+
+A reader in `start-from-the-handoff` also had one note, saved as `handoff.md` next to `task.md`.
 
 Which note each reader started from:
 
