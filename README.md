@@ -106,8 +106,27 @@ it was ready; ours failed it.
 [script](examples/compare-softaworks/run.sh) ·
 [output](examples/compare-softaworks/output.txt)
 
-**Not tested:** whether a new session does better work after this skill than
-after a short prompt. No such comparison has been run.
+## With and without the skill
+
+One invented project, handed over by agents with this skill and by agents simply
+asked for a handoff. Then fresh agents started from each note and answered 15
+questions about what to do next. Three runs each, marked blind:
+
+| Step | Model | With the skill | Without | Out of |
+|---|---|---|---|---|
+| Write the handoff | Opus 5.6 | 21.3 | 21.0 | 22 |
+| | Sonnet 5.6 | 21.7 | 21.2 | 22 |
+| Start from it | Opus 5.6 | 14.3 | 14.7 | 15 |
+| | Sonnet 5.6 | 14.7 | 14.3 | 15 |
+
+**A tie.** Asked for a handoff, a current model writes a good one, and a new session
+picks it up equally well. In this test the agents could open the repository and
+check for themselves. What the skill adds is the two scripts above, which run the
+same check every time, and the filing: neither was scored.
+
+A third test looked at one piece of advice, writing the expected range beside each
+number the next session will check. Also level: every run made every call right.
+[Tasks, answers and scores](proof/with-and-without/).
 
 ## Limitations
 
