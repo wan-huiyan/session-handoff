@@ -4,9 +4,11 @@ A cheaper model tends to explain a surprising result away. Write down what it
 should see before it starts, so a surprise stops the run. Add the following to
 the next prompt.
 
-Tested once, on a six-step invented task with Sonnet 5.6 and Opus 5.6: with and
-without ranges, every run stopped and carried on in the right places. So treat
-this as cheap insurance for a long or unattended run, not as a proven gain.
+Tested on a six-step invented task. Sonnet 5.6 and Opus 5.6 stopped and carried
+on in the right places every time, with and without ranges. A smaller model did
+not: 7.7 of 8 with ranges, 7.3 without (three runs a side, answers not
+published). So treat this as cheap insurance for a long or unattended run, not
+as a proven gain.
 
 **1. An expected range beside each step.** Next to the step, not in a separate
 list. Say where the number comes from and what it counts.

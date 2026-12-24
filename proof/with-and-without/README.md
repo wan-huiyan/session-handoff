@@ -14,20 +14,21 @@ Each score is the average of three runs, each marked by two markers. With three 
 ## How it was run
 
 - 24 December 2026, in Claude Code subagents that do not load the author's own settings.
-- In `write-the-handoff`, both sides got the same task and files. The only difference: one side was first told to read `SKILL.md`, its reference files and scripts, as "a guide for this kind of work, use what helps". The other two tests differ as described below.
+- In `write-the-handoff`, both sides got the same task and files. The only difference: one side was first told to read `SKILL.md`, its reference files and scripts, as in version 1.27.0, as "a guide for this kind of work, use what helps". The other two tests differ as described below.
 - The scoring sheet was written before any run. It was written by an agent that had read the skill, so it may favour what the skill looks for.
 - Two Opus 5.6 agents marked the answers without being told which side wrote them. They got the answers in opposite orders.
 - Every finished and marked run on these two models is published here, whichever way it went. One earlier round of `expected-ranges` on a smaller model is not: it came out 7.7 with the ranges and 7.3 without, of 8.
 - The project, its people and the session log are invented.
 - `write-the-handoff` compares notes written with and without the skill. `start-from-the-handoff` gives each of those twelve notes to a fresh agent, which has no skill, and asks 15 questions. Run numbers in the two folders do not match; the table below pairs them.
 - `expected-ranges` tests one piece of advice instead: give the expected range next to each number the next session should check. Nobody reads the skill in it. The with side got a note that has the ranges and the rules for when to stop and ask; the without side got the same note with neither. Every run on both sides made every call right.
+- In `write-the-handoff`, most of the small gap is length: the limit was 500 words, and 5 of the 6 notes without the skill were longer, against 3 of 6 with it.
 
 ## What is in each folder
 
 - `task/`: what both sides were given
 - `scoring-sheet.md`: the sheet the markers used
 - `answers/`: all answers, named by model, side and run
-- `marks.csv`: every score from both markers
+- `marks.csv`: every score from both markers, in total and point by point, in the order of the scoring sheet
 
 To rebuild the project the agents saw, run this inside `input/` of either test:
 
