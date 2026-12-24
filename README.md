@@ -124,8 +124,8 @@ picks it up equally well. In this test the agents could open the repository and
 check for themselves. What the skill adds is the two scripts above, which run the
 same check every time, and the filing: neither was scored.
 
-A third test looked at one piece of advice, writing the expected range beside each
-number the next session will check. Also level: every run made every call right.
+A third test looked at one piece of advice: writing the expected range beside each
+number the next session will check, with rules for when to stop. Also level: every run made every call right.
 [Tasks, answers and scores](proof/with-and-without/).
 
 ## Limitations
