@@ -49,7 +49,7 @@ git status --short; git stash list
 git log --oneline --branches --not --remotes   # commits only on this machine
 ```
 
-Take every time you write down from `date`, git or the service: memory is often wrong.
+Take every time you write down from `date`, git or the service: remembered ones are often wrong.
 
 No git repo: skip the git parts and say so. Create what is missing of `docs/handoffs/`,
 `docs/plans/`, `memory/lessons.md` and `memory/sessions_archive.md`.
@@ -137,8 +137,8 @@ on `main`, branch first (`feat/sN-description`, or `docs/` for documents only).
 If this branch's PR is already merged (`gh pr list --head <branch> --state
 merged`), do not add to it: read `references/commit-and-merge.md`.
 
-Then run this. An uncommitted file fails the path check,
-because the next session will not have it.
+Then run this. An uncommitted file fails the path check, because the next session will
+not have it.
 
 ```bash
 FOS="${CLAUDE_PLUGIN_ROOT:+${CLAUDE_PLUGIN_ROOT}/scripts/find_own_script.sh}"
@@ -183,8 +183,9 @@ follows `references/commit-and-merge.md`.
 
 ## 7. Check the merged work is still on main
 
-A later merge from a stale tree can silently undo your merged files. Run this **after the last merge of the session**, with the merge commit of
-every PR this session merged. Nothing merged: report "skipped: no PR merged".
+A later merge from a stale tree can silently undo your merged files. Run this **after
+the last merge of the session**, with the merge commit of every PR this session merged.
+Nothing merged: report "skipped: no PR merged".
 
 ```bash
 gh pr list --state merged --limit 30 --json number,mergedAt,mergeCommit \
@@ -208,10 +209,10 @@ check. Report that, not "clean".
 
 ## 8. Report
 
-Fill the table in `references/summary-table.md`. Its required rows are
-never blank: write "skipped: reason" where a step did not run.
+Fill the table in `references/summary-table.md`. Its required rows are never
+blank: write "skipped: reason" where a step did not run.
 
-**End with the prompt's repo-relative path, alone in a fenced block**, ready to paste.
+**End with the prompt's repo-relative path, alone in a fenced block**, to paste.
 Run `ls` on it first. In the line above, give the full path of the folder to start in.
 
 ```
