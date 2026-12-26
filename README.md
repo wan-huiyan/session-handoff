@@ -1,11 +1,24 @@
-# session-handoff
+<h1 align="center"><img src="docs/readme/banner.svg" width="100%" alt="session-handoff"/></h1>
 
-A Claude Code skill for ending a work session. It writes the handoff and the next
-prompt, then checks two things a written note cannot promise: **every file path in
-them exists**, and **the work you merged is still on `main`**.
+<p align="center">
+  <img src="docs/readme/how-it-works.svg" width="720" alt="A small film. A bear in a beanie, playing Claude, writes a note for the next session: start at src/export.py, the settings are in src/settings.py. With a magnifier it looks up both files. The first is there. The second does not exist, so it crosses it out and writes src/config.py. Then it looks at a shelf called main: export.py, which was merged, is gone, and the bear puts it back. In the morning a bunny with a coffee, the next session, gets the bag with the note and says: I know where to start."/>
+  <br/><sub>The project is made up; both file problems come from <a href="#the-two-checks">the demo run below</a>. The scripts find them; the skill has Claude repair them.</sub>
+</p>
+
+<p align="center">
+  <a href="https://github.com/wan-huiyan/session-handoff/releases"><img src="https://img.shields.io/github/v/release/wan-huiyan/session-handoff" alt="GitHub release"/></a>
+  <a href="https://github.com/wan-huiyan/session-handoff/actions/workflows/test.yml"><img src="https://github.com/wan-huiyan/session-handoff/actions/workflows/test.yml/badge.svg" alt="Tests"/></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/wan-huiyan/session-handoff" alt="license"/></a>
+  <a href="https://claude.com/claude-code"><img src="https://img.shields.io/badge/Claude_Code-skill-orange" alt="Claude Code skill"/></a>
+</p>
+
+> **A Claude Code skill for ending a work session. It writes the handoff and the next prompt, then checks two things a written note cannot promise: every file path in them exists, and the work you merged is still on `main`.**
 
 For people who run long or back-to-back sessions in one repository and have lost
-work, or started a session from a note that pointed at nothing.
+work, or started a session from a note that pointed at nothing. In our
+[blind test](#with-and-without-the-skill) its notes did about as well as notes from
+simply asking for a handoff: a tie. The two checks are what it adds; that test did not
+score them.
 
 ## The two checks
 
@@ -30,6 +43,8 @@ fetch), so neither case reads as a pass.
 What they do not do: the path check does not check function names or line
 numbers. The on-main check compares lines, so a later, deliberate edit of your
 lines is reported too.
+
+<img src="docs/readme/sleepy-bunny.svg" width="100%" alt=""/>
 
 ## Install
 
@@ -58,8 +73,8 @@ consolidate handoffs
 ```
 
 Little room left, because a usage limit or a full context is near? The skill starts
-with a **short path**: one file, what git can't show first, committed before anything
-is polished, and a line that names the steps it left out.
+with a **short path**. It writes one file, beginning with what git can't show, commits it
+before polishing anything, and adds a line that names the steps it left out.
 
 A full run does eight things:
 
@@ -68,21 +83,28 @@ A full run does eight things:
    when more than one session is at work.
 3. Writes or refreshes the next prompt, or says why there is none.
 4. Runs the further steps that match this project and session.
-5. Commits, then checks paths and code-to-label tables.
+5. Commits, then checks file paths and any table that says what a code means.
 6. Pushes and opens a pull request.
 7. Checks the merged work is still on `main`.
 8. Reports, ending with the prompt's path in its own block.
 
-[`SKILL.md`](plugins/session-handoff/SKILL.md) holds those steps. The rest is in
-[`references/`](plugins/session-handoff/references/), read only when its row in
-the table matches: sorting output into seven `docs/` folders, review findings,
-lessons and memory, project trackers, GitHub issues for follow-ups, parallel
-prompts, questions for the owner, handing work to a cheaper model, doc and skill
-freshness checks, usage records, merging 3+ handoffs, and the recap.
+[`SKILL.md`](plugins/session-handoff/SKILL.md) holds those steps.
+
+<details>
+<summary>The further steps, each read only when it matches the session</summary>
+
+In [`references/`](plugins/session-handoff/references/): sorting output into seven
+`docs/` folders, review findings, lessons and memory, project trackers, GitHub issues
+for follow-ups, parallel prompts, questions for the owner, handing work to a cheaper
+model, doc and skill freshness checks, usage records, merging 3+ handoffs, trying the
+prompt on a fresh helper, and the recap.
 
 Some of those steps are the author's own habits and need other tools. They are
 listed, with when each applies, in
 [`owner-extras.md`](plugins/session-handoff/references/owner-extras.md).
+</details>
+
+<img src="docs/readme/sleepy-bunny.svg" width="100%" alt=""/>
 
 ## Compared with other handoff skills
 
@@ -93,7 +115,7 @@ Both are MIT-licensed and worth reading. This is from their files as of
 |---|---|---|---|
 | Size | a few short paragraphs | one skill file, reference files, four scripts and evals | a core plus reference files and scripts |
 | Where the handoff goes | the system temp folder | `.claude/handoffs/` | `docs/handoffs/`, committed |
-| Secrets | asks the model to redact them | scans for them | no check |
+| Secrets | asks the model to redact them | scans for them | tells the model to leave them out; no scan |
 | Resuming later | tells the next agent to re-check state | staleness score and resume checklist | no resume flow |
 | Missing file paths | not checked | warns and lowers the score | fails |
 | Merged work still on `main` | not checked | we found no such check | checked |
@@ -130,27 +152,41 @@ check for themselves. What the skill adds is the two scripts above, which run th
 same check every time, and the filing: neither was scored.
 
 A third test looked at one piece of advice: writing the expected range beside each
-number the next session will check, with rules for when to stop. Also level: every Sonnet and Opus run made every call right.
+number the next session will check, with rules for when to stop. That was level too: every Sonnet and Opus run made every call right.
 [Tasks, answers and scores](proof/with-and-without/).
 
 These tests used version 1.27.0. The short path and the new handoff contents of 1.29.0
 have not been tested this way yet.
 
+<img src="docs/readme/sleepy-bunny.svg" width="100%" alt=""/>
+
 ## Limitations
 
+- You start it yourself. It does not run at the end of a session or when the context window fills up (`/context` shows how full it is), because you decide when a session is done. Claude Code's PreCompact and SessionEnd hooks are there if you want to automate that yourself. The hook below covers the other end: it shows the next session where the prompt is.
+- It works best in a repository that already has `docs/` and `memory/`; it creates them if they are missing.
+- Without git, it skips the commit and branch steps and says so. Without the `gh` CLI, it skips checking pull requests and filing follow-up issues.
 - Cursor and other tools: the skill is written for Claude Code. To try it elsewhere, copy the whole `plugins/session-handoff` folder (not only `SKILL.md`) and point a rule at it. Not tested for this release.
-- Context usage is visible in Claude Code (`/context`, the statusline's context indicator) — but this skill does not auto-fire on a context threshold. End-of-session capture is manually triggered by design: you decide when the session is "done". The opt-in SessionStart hook below closes the other half of the loop by auto-surfacing the previous session's handoff prompt at startup, and Claude Code's PreCompact/SessionEnd hooks are available if you want to build tighter automation yourself.
-- Assumes `docs/` and `memory/` directory structure — creates them if missing, but works best when pre-existing
-- Git-dependent for commit scanning and branch status (gracefully degrades without git)
-- Requires `gh` CLI for PR status validation during consolidation and for future-to-do issue emission (skips those checks without it)
-- Does not auto-trigger at session end — must be invoked explicitly
-- Helper scripts (`find_own_script.sh`, `resolve_dep.sh`, `reverse_lint_step.sh`, `label_audit.py`, `session_metrics.py`, `skill_freshness_audit.py`, `sessionstart_handoff_context.py`, `check_paths.py`, `check_on_main.py`) ship with the plugin in `plugins/session-handoff/scripts/`. They are resolved from **three** roots in order: `${CLAUDE_PLUGIN_ROOT}/scripts/`, then `~/.claude/skills/session-handoff/scripts/` (git-clone install), then `~/.claude/plugins/cache/*/session-handoff/*/scripts/` (plugin install, highest version). The third is not optional — a plugin install creates neither of the first two, and checking only those made every bundled script unreachable on a plugin-scope machine. `find_own_script.sh` performs that lookup; `resolve_dep.sh` does the same for a *sibling* plugin's script. If a script resolves at none of the three, that step is reported as skipped
+
+<details>
+<summary>The nine helper scripts, and where the skill looks for them</summary>
+
+`check_paths.py`, `check_on_main.py`, `find_own_script.sh`, `resolve_dep.sh`, `reverse_lint_step.sh`, `label_audit.py`, `session_metrics.py`, `skill_freshness_audit.py` and `sessionstart_handoff_context.py` are in `plugins/session-handoff/scripts/`. The skill tries three places, in this order:
+
+1. `${CLAUDE_PLUGIN_ROOT}/scripts/`
+2. `~/.claude/skills/session-handoff/scripts/` (git-clone install)
+3. `~/.claude/plugins/cache/*/session-handoff/*/scripts/` (plugin install, highest version)
+
+`find_own_script.sh` does that lookup; `resolve_dep.sh` does the same for another plugin's script. If a script is in none of the three, its step is reported as skipped.
+</details>
 
 ## Automating the loop with hooks (opt-in)
 
-The plugin ships a SessionStart hook script, `plugins/session-handoff/scripts/sessionstart_handoff_context.py`, that checks the project for the newest `docs/handoffs/session_*_prompt.md` and — if one exists — injects a short pointer into the new session's context so Claude reads the handoff prompt before starting work. If no prompt exists (or anything goes wrong), it emits nothing and exits 0, so it never blocks startup.
+The plugin ships a SessionStart hook script, `plugins/session-handoff/scripts/sessionstart_handoff_context.py`, that looks for the newest `docs/handoffs/session_*_prompt.md` in the project. If there is one, it tells the new session to read it before starting work. If there is none, or anything goes wrong, it prints nothing and exits 0, so it never blocks startup.
 
-**This hook is NOT registered automatically** — installing the plugin does not change your hook configuration. To opt in, add this to your `~/.claude/settings.json` (or the project's `.claude/settings.json`):
+**This hook is NOT registered automatically**: installing the plugin does not change your hook configuration.
+
+<details>
+<summary>Turn it on: add this to <code>~/.claude/settings.json</code>, or to the project's <code>.claude/settings.json</code></summary>
 
 ```json
 {
@@ -170,7 +206,10 @@ The plugin ships a SessionStart hook script, `plugins/session-handoff/scripts/se
 }
 ```
 
-The command above assumes the git-clone install path. For a plugin (marketplace) install, point the command at the script inside the installed plugin directory instead — or simply copy `sessionstart_handoff_context.py` somewhere stable and reference that path. The `startup|resume` matcher fires on new and resumed sessions but not on `/clear`; add `|clear` if you want the pointer after clears too.
+The command assumes the git-clone install path. For a plugin (marketplace) install, copy `sessionstart_handoff_context.py` somewhere stable and use that path, because the plugin's own folder changes with every version. The `startup|resume` matcher fires on new and resumed sessions but not on `/clear`; add `|clear` if you want the pointer after clears too.
+</details>
+
+<img src="docs/readme/sleepy-bunny.svg" width="100%" alt=""/>
 
 ## Development
 
@@ -181,6 +220,9 @@ reference table):
 ```bash
 npm test
 ```
+
+<details>
+<summary>How changes reach <code>main</code>, and the check before each push</summary>
 
 `main` is **branch-protected**: changes land via pull request only, and the
 `test-gate` status check must pass before merge (enforced for admins too — no direct
@@ -200,16 +242,15 @@ gh pr merge --squash --delete-branch --auto   # merges once test-gate is green
 git config core.hooksPath .githooks
 ```
 
-This makes `git push` run `npm test` first and **abort the push if it fails** — so a
-malformed version (e.g. a `.1.9.1` leading-dot semver typo) or a cross-file version
-drift fails fast on your machine instead of after you've opened a PR. It's the fast
-local layer; branch protection is the authoritative server-side gate. Override the
-hook in a genuine emergency with `git push --no-verify` (the server gate still applies).
+This makes `git push` run `npm test` first and **abort the push if it fails**, so a
+version typo or mismatch shows up on your machine, not after you've opened a PR. In a
+genuine emergency, `git push --no-verify` skips the hook; the check on GitHub still applies.
+</details>
 
 ## Related skills
 
-- **[memory-hygiene](https://github.com/wan-huiyan/memory-hygiene)** v3.3+ — Source of truth for the 7-bucket `docs/` taxonomy. Deep memory cleanup + `docs/` taxonomy audit/migration beyond what session-handoff does in-line.
-- **[doc-freshness-reverse-lint](https://github.com/wan-huiyan/claude-ecosystem-hygiene/tree/main/plugins/doc-freshness-reverse-lint)** — Run by the doc freshness step. Catches stale normative guidance in project docs after lessons/feedback updates. Resolved at **both** install roots (`~/.claude/skills/` and the plugin cache); if it resolves at neither, that step logs the roots it tried and the step is reported as **skipped**, never as clean.
+- **[memory-hygiene](https://github.com/wan-huiyan/memory-hygiene)** v3.3+: defines the seven `docs/` folders this skill sorts into, and does the deeper clean-up of memory and `docs/`.
+- **[doc-freshness-reverse-lint](https://github.com/wan-huiyan/claude-ecosystem-hygiene/tree/main/plugins/doc-freshness-reverse-lint)** (archived): finds project docs that still give advice a newer lesson has overturned. The doc freshness step runs it if you have it, from `~/.claude/skills/` or the plugin cache; if not, the step is reported as **skipped**, never as clean.
 
 ## History
 
