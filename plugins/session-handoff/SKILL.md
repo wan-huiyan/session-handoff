@@ -1,7 +1,7 @@
 ---
 name: session-handoff
 description: "Write the end-of-session handoff and the next session's prompt, then check that every path in them exists and that merged work is still on main. Use when the user says 'wrap up', 'hand over', 'write handoff', 'create handoff', 'session handoff', 'end of session', 'consolidate handoffs', 'what's the current state' or 'start here document', when a long session ends, or when a usage limit or a full context window is near."
-version: 1.28.0
+version: 1.29.0
 ---
 
 # Session Handoff
@@ -24,22 +24,21 @@ urgent. One file, named as step 3 names the prompt, serves as both documents.
    git add "$NOTE" && git commit -m "docs: handoff" -- "$NOTE"
    ```
 3. Commit and push your own unfinished work, by name, on its branch.
-4. Leave out memory, tracker, follow-ups, pull request, checks and summary. Say
-   so in the note, `Short path, not run: <steps>`, so the next session can run them.
-   End with step 8's block.
+4. Leave out memory, tracker, follow-ups, pull request, checks and summary. The note
+   says so, `Short path, not run: <steps>`, so the next session can run them. End
+   with step 8's block.
 
 **A limit may come later?** Write this file early. After each step add one line with
-the time, correct what is no longer true, and commit. A sudden cut then loses one step.
+the time from `date`, correct what is outdated, and commit. A cut then loses one step.
 
 ## How to run it
 
 Asked only to consolidate, or what the current state is? Read
 `references/consolidate.md` and do that. Little room left? Take the short path.
-Otherwise do the eight steps in order. When a row of the table in step 4 matches,
-do what that file says. Report each matched row as **ran** or
-**skipped: reason**. A step that did not run is never written up as clean. Step
-numbers inside `references/` (17, 24c, 25a) are an older numbering; each file's
-title says which it holds.
+Otherwise do the eight steps in order. When a row of the table in step 4 matches, do
+what that file says. Report each matched row as **ran** or **skipped: reason**. A step
+that did not run is never written up as clean. Step numbers inside `references/`
+(17, 24c, 25a) are an older numbering; each file's title says which it holds.
 
 ## 1. See what happened
 
