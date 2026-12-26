@@ -4,10 +4,12 @@ The list itself is in `SKILL.md`, step 2. This page shows how to write the items
 next session can't look up in the repository.
 
 **Name.** Older handoffs may be named another way: look for `*handoff*.md` too. Name new
-ones as `SKILL.md` says, and check that no file has the name you picked.
+ones as `SKILL.md` says, and check that no file has the name you picked. The first is
+`session_1_handoff.md`.
 
 **From a living note to the full handoff.** If the limit never came, turn the early note
-into the two documents. Drop its "Short path, not run:" line, or it counts as a handoff.
+into the two documents. Drop its "In progress since" line, and its "Short path, not run:"
+line, or it counts as a handoff.
 
 **What still runs (item 3).** One line each: what, where, how to see it, the exact
 command to start it again, whether it ends with this session.

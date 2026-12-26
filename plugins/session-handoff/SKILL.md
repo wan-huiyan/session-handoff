@@ -14,31 +14,31 @@ Take it when a usage limit or a full context is near, or the user says it is
 urgent. One file, named as step 3 names the prompt, serves as both documents.
 
 1. Run step 1's block. Then write what git can't show first: the goal, folder, branch
-   and next action; items 3, 4, 5, 6 and 2 of the list in step 2; finished work last.
-2. Save and commit it before you polish anything. On `main`, branch first. Naming the
-   file keeps other staged work out. Then push. If a commit or push is refused, don't
-   force it: the note says so.
+   and next action; then from step 2's list items 3, 4, 5, 6, 2, 7 (open findings), 1.
+2. Commit it before you polish. On `main` or a merged branch, start a new branch
+   first. Naming the file keeps other staged work out. Then push. If a commit or push
+   is refused, don't force it: the note says so.
 
    ```bash
    NOTE="docs/handoffs/session_N+1_prompt.md"   # your real file name
    git add "$NOTE" && git commit -m "docs: handoff" -- "$NOTE"
    ```
-3. Commit and push your own unfinished work, by name, on its branch.
-4. Leave out memory, tracker, follow-ups, pull request, checks and summary. The note
-   says so, `Short path, not run: <steps>`, so the next session can run them. End
-   with step 8's block.
+3. Commit and push your own unfinished work, by name, on its branch. Then correct
+   item 6 in the note, commit and push again.
+4. Leave out the rest: memory, tracker, follow-ups, pull request, checks, summary. The
+   note says so, `Short path, not run: <steps>`. End with step 8's block.
 
-**A limit may come later?** Write this file early. After each step add one line with
-the time from `date`, correct what is outdated, and commit. A cut then loses one step.
+**A limit may come later?** Write this file early. Until you finish, its first line is
+`In progress since <time>; cut off if the last entry is old`. After each step add a
+line with the time from `date`, correct what is outdated, and commit.
 
 ## How to run it
 
 Asked only to consolidate, or what the current state is? Read
-`references/consolidate.md` and do that. Little room left? Take the short path.
-Otherwise do the eight steps in order. When a row of the table in step 4 matches, do
-what that file says. Report each matched row as **ran** or **skipped: reason**. A step
-that did not run is never written up as clean. Step numbers inside `references/`
-(17, 24c, 25a) are an older numbering; each file's title says which it holds.
+`references/consolidate.md` and do that. Otherwise do the eight steps in order. When a
+row of the table in step 4 matches, do what that file says. Report each matched row as
+**ran** or **skipped: reason**, never as clean if it did not run. Step numbers inside
+`references/` (17, 24c) are an older numbering, given in each file's title.
 
 ## 1. See what happened
 
@@ -49,7 +49,7 @@ git status --short; git stash list
 git log --oneline HEAD --not --remotes | head -30   # only on this machine
 ```
 
-Take every time you write down from `date`, git or the service: remembered ones are often wrong.
+Take every time from `date`, git or the service, never from memory.
 
 No git repo: skip the git parts and say so. Create what is missing of `docs/handoffs/`,
 `docs/plans/`, `memory/lessons.md` and `memory/sessions_archive.md`.
@@ -116,7 +116,7 @@ message. A small next task and plenty of room: do it now.
 | `references/cheaper-model.md` | the next session will run on a cheaper model | step 3 |
 | `references/consolidate.md` | 3+ handoff documents exist, or the user asks | before the commit |
 | `references/recap.md` | a finding matters to a non-specialist, or a user can see what shipped | page before the commit, chat recap last |
-| `references/owner-extras.md` | `~/.claude/usage-tracking/` exists, or an explainer-page or tick-box-page skill is installed | step 2 |
+| `references/owner-extras.md` | `~/.claude/usage-tracking/` exists, or an explainer-page or tick-box-page skill is in your skill list or under `~/.claude` | step 2 |
 | `references/rehearse.md` | something still runs, another account or person takes over, or there are several streams | step 5 |
 | `references/label-audit.md` | the label audit in step 5 does not exit 0 | step 5 |
 | `references/commit-and-merge.md` | the branch was already merged, or the PR holds only handoff documents | step 6 |

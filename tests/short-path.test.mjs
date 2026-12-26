@@ -75,6 +75,18 @@ describe("the short path", () => {
     assert.ok(lines.length < 20, `${lines.length} lines`);
   });
 
+  it("names every item of the handoff's list, so none is dropped silently", () => {
+    const numbers = (text) => [...new Set(text.match(/\b\d\b/g))].sort();
+    const items = section("## 2. Write", "## 3. Write").match(/^\d(?=\. )/gm);
+    const order = shortPath.match(/from step 2's list items (.*)/)?.[1];
+    assert.ok(items?.length >= 7 && order, "the list or the short path's order is gone");
+    assert.deepEqual(numbers(order), [...items].sort());
+  });
+
+  it("a note still being written says so in its first line", () => {
+    assert.match(shortPath, /its first line is\s+`In progress since/);
+  });
+
   it("its commit command commits the note and leaves other staged work alone", () => {
     const repo = newRepo("commit");
     const note = "docs/handoffs/session_2_prompt.md";
