@@ -119,6 +119,32 @@ describe("dated names", () => {
   });
 });
 
+describe("the contents the skill asks for", () => {
+  // The label audit once blocked a table that the skill itself prescribed.
+  it("a handoff with the example table, a restart command and marked files passes both checks", () => {
+    const repo = newRepo("contents");
+    const doc = readFileSync(join(PLUGIN, "references/handoff-doc.md"), "utf-8");
+    const table = doc.match(/\| Time \| What changed[\s\S]*?\n\n/)?.[0];
+    assert.ok(table, "handoff-doc.md no longer shows the table of outside changes");
+    const outside = join(TMP, "outside.conf");
+    writeFileSync(outside, "x");
+    writeFileSync(join(repo, "notes.txt"), "left over\n");
+    const handoff = "docs/handoffs/session_2026-03-04_search-speed_handoff.md";
+    writeFileSync(join(repo, handoff), [
+      "Next: `app.py`.",
+      "Still runs: the watcher. Ends with this session. Start it again: `python3 app.py --watch`.",
+      "Refused, not worked around: the pre-push hook refused the branch, 14:10 UTC.",
+      "", table, `Changed outside: \`${outside}\`.`,
+      "Only on this machine: `notes.txt` (not committed).", ""].join("\n"));
+    git(repo, "add", handoff);
+    git(repo, "commit", "-qm", "docs");
+    for (const script of ["label_audit.py", "check_paths.py"]) {
+      const r = py(script, [handoff], { cwd: repo });
+      assert.equal(r.status, 0, script + r.stdout + r.stderr);
+    }
+  });
+});
+
 describe("SKILL.md step 1, executed", () => {
   it("shows the time, a stash and a commit that no remote has", () => {
     const repo = newRepo("look");

@@ -13,8 +13,8 @@ End a work session so the next one can start from a single prompt.
 Take it when a usage limit or a full context is near, or the user says it is
 urgent. One file, named as step 3 names the prompt, serves as both documents.
 
-1. Write what git can't show first: the goal, folder, branch and next action; then
-   items 3, 4, 5, 6 and 2 of the list in step 2; finished work last.
+1. Run step 1's block. Then write what git can't show first: the goal, folder, branch
+   and next action; items 3, 4, 5, 6 and 2 of the list in step 2; finished work last.
 2. Save and commit it before you polish anything. On `main`, branch first. Naming the
    file keeps other staged work out. Then push. If a commit or push is refused, don't
    force it: the note says so.
@@ -46,7 +46,7 @@ that did not run is never written up as clean. Step numbers inside `references/`
 date '+%F %H:%M %Z'
 git log --since="today" --date=iso --format='%h %ad %s' | head -30
 git status --short; git stash list
-git log --oneline --branches --not --remotes   # commits only on this machine
+git log --oneline HEAD --not --remotes | head -30   # only on this machine
 ```
 
 Take every time you write down from `date`, git or the service: remembered ones are often wrong.
@@ -103,8 +103,6 @@ No next task to recommend: write no prompt, and say so in the handoff and your f
 message. A small next task and plenty of room: do it now.
 
 ## 4. Run the steps that match
-
-"When" says which step of this run the row belongs to.
 
 | Read | When it matches | When |
 |---|---|---|
