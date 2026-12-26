@@ -1,7 +1,7 @@
 ---
 name: session-handoff
 description: "End-of-session handoff that captures session knowledge, dispatches output across the canonical 7-bucket docs/ taxonomy (decisions/runbooks/analysis/references/reviews/handoffs/deliverables — aligned with memory-hygiene v3.3), triggers a doc-freshness reverse-lint + skill-freshness audit to catch stale normative guidance, emits the future-to-do plan's follow-up items as GitHub issues, updates memory, and prepares next-session prompts. Use when: (1) user says 'wrap up', 'hand over', 'create handoff', 'end of session', 'write handoff', 'session handoff'; (2) non-trivial work session (3+ tasks) is ending; (3) context window is approaching limits; (4) user says 'consolidate', 'what's the current state', 'start here document' after parallel sessions; (5) the session produced artifacts that belong in more than one docs/ bucket (ADR + analysis + runbook + review). Includes cross-session consolidation when 3+ handoffs accumulate and a mandatory reverse-lint verify step against any lessons.md / feedback_*.md touched this session."
-version: 1.27.1
+version: 1.28.0
 triggers:
   - "wrap up"
   - "session handoff"
@@ -57,7 +57,8 @@ Existing handoffs may be named differently: look for `session*handoff*` and
 
 1. What was completed, with PR numbers, test counts and key figures
 2. What remains, in priority order, with file paths
-3. Blockers and open issues: what is stuck, what is waiting, what failed
+3. Blockers and open issues: what is stuck, what is waiting, what failed. Also
+   what is still running (program, timer, remote job), and whether it ends with you
 4. Key decisions: Decision | Resolution | Rationale
 5. Files modified
 6. Branch status
@@ -81,6 +82,8 @@ A session with no memory of yours must be able to run it. Put in it:
 - what is done, what is blocked, and why the next task matters
 - the priority tasks, with specific instructions and the files to start from
 - what only the owner can do, or "nothing"
+- the owner's decisions in their own words with the date, apart from your reading of
+  them. A yes that has been used up is listed as done, not as a task
 
 No "see above". An open question for the owner is never a task here, because an
 agent runs the prompt. Write the question itself, in one line, under what only the
@@ -109,6 +112,7 @@ Check each condition. "When" says which step of this run it belongs to.
 | `references/consolidate.md` | 3+ handoff documents exist, or the user asks to consolidate | before the commit |
 | `references/recap.md` | the session found something a non-specialist would care about, or shipped something a user can see | page before the commit, chat recap last |
 | `references/owner-extras.md` | `~/.claude/usage-tracking/` exists, or an explainer-page or tick-box decision-page skill is in this session's skill list or under `~/.claude` | read at step 2 |
+| `references/rehearse.md` | something still runs, another account or person takes over, or the prompt covers more than one stream | step 5 |
 | `references/label-audit.md` | the label audit in step 5 does not exit 0 | step 5 |
 | `references/commit-and-merge.md` | the branch was already squash-merged, or the PR holds only handoff documents | step 6 |
 | `references/freshness-checks.md` | **always**: the doc lint reports its own skip. Also if a `SKILL.md` changed | after step 6 |
@@ -154,7 +158,10 @@ else echo "path check: SKIPPED, script not found"; fi
 - **Label audit** exit 1: a table maps codes to meanings with no source. Tag each
   row `[verified: path:line]` or `[HYPOTHESIS]`.
 
-Then read the prompt as someone with no memory of this session. Does it carry the
+Then test the prompt on somebody with no memory of this session. If something still
+runs, another account takes over, or there is more than one stream, give a fresh
+helper only the prompt and let it say what it would do first and what would go wrong
+(`references/rehearse.md`). Otherwise read it yourself that way: does it carry the
 context, or only the task? Would you have to add "but also read X"? Then X goes in.
 
 ## 6. Push and open the pull request
