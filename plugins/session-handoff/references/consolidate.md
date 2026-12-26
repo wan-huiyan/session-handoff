@@ -10,7 +10,8 @@ explicitly asks to consolidate. It merges overlapping information from parallel
 sessions into a single authoritative plan.
 
 26. **Gather all sources** — read in parallel:
-    - All handoff docs (`docs/handoffs/session*_handoff.md`)
+    - All handoff docs (`docs/handoffs/session*_handoff.md`), and every `session*_prompt.md`
+      with a line "Short path, not run:", because that one file is the handoff too
     - PR status (`gh pr list --state all --limit 20 --json number,title,state,mergedAt`)
     - Memory files (MEMORY.md, sessions_archive, lessons)
     - Any status/findings docs

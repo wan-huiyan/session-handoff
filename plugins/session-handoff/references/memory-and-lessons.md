@@ -13,7 +13,7 @@
    - Update architectural decision records with new decisions
 
 15. **Update sessions archive** -> `memory/sessions_archive.md`
-    - Add entry with session number, date, one-line summary, key outcomes
+    - Add entry with session number or dated name, date, one-line summary, key outcomes
     - Include a bucket-footprint line (e.g. "Wrote to: decisions/, analysis/, handoffs/")
 
 16. **Update MEMORY.md index**

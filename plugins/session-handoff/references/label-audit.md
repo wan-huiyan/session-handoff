@@ -67,5 +67,5 @@ hatch routinely, the pattern belongs in the scanner — say so rather than
 normalising the waiver.**
 
 **Run the same scanner against any next-session prompts you write in
-Phase 3** (`session_N+1_prompt.md`, parallel prompts) — the receiving
+Phase 3** (the next prompt, parallel prompts) — the receiving
 session is downstream of these too.

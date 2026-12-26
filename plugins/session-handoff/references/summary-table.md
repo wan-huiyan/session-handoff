@@ -2,7 +2,8 @@
 
 ## Output format
 
-Present a bucket-grouped summary table at the end. Leave rows blank ("—") for buckets
+After the short path, leave this table out: the note's line "Short path, not run: ..." stands for
+it. Otherwise present a bucket-grouped summary table at the end. Leave rows blank ("—") for buckets
 the session didn't touch — don't fabricate entries.
 
 | Bucket / artifact | Status |
@@ -13,7 +14,7 @@ the session didn't touch — don't fabricate entries.
 | `docs/references/` | N new/updated — or "—" |
 | `docs/reviews/` | N new/updated — or "—" |
 | **Review findings (P0/P1/P2 caught + reviewer)** | **N findings (n fixed / n documented / n rejected) — table in handoff §7 + usage record; or "— (no review ran)"** |
-| `docs/handoffs/` | `session_N_handoff.md` (always) + the next-session prompt **written or REFRESHED** — naming which, and never just cited (else note "no next-session prompt — stream closed") (+ parallel prompts if any) |
+| `docs/handoffs/` | the handoff, `session_N_handoff.md` or its dated name (always) + the next-session prompt **written or REFRESHED** — naming which, and never just cited (else note "no next-session prompt — stream closed") (+ parallel prompts if any) |
 | **Next-session prompt PATH (step 26a)** | **REQUIRED and NOT blankable — the repo-relative path in its own fenced block, `ls`-verified, so the user can paste it into a fresh session in one action. A prose reference ("the S386 prompt") does NOT satisfy this. If no prompt was written, print the reason in this slot instead.** |
 | `docs/deliverables/` | N new artifacts — or "—" |
 | **`show-and-tell` explainer (step 30a)** | **REQUIRED and NOT blankable on any session with substantive findings — the committed `docs/deliverables/*.html` path, fact-verifier run, registered as a tracker artifact. Or explicit "— (nothing a non-specialist would care about)". A chat recap does NOT satisfy this: it scrolls away, and the handoff doc is written in the register the owner asked us not to use on him** |

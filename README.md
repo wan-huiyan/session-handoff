@@ -57,10 +57,15 @@ wrap up this session
 consolidate handoffs
 ```
 
-A run does eight things:
+Little room left, because a usage limit or a full context is near? The skill starts
+with a **short path**: one file, what git can't show first, committed before anything
+is polished, and a line that names the steps it left out.
+
+A full run does eight things:
 
 1. Reads what happened (`git log`, `git status`).
-2. Writes `docs/handoffs/session_N_handoff.md`.
+2. Writes `docs/handoffs/session_N_handoff.md`, or `session_YYYY-MM-DD_short-name_handoff.md`
+   when more than one session is at work.
 3. Writes or refreshes the next prompt, or says why there is none.
 4. Runs the further steps that match this project and session.
 5. Commits, then checks paths and code-to-label tables.
@@ -127,6 +132,9 @@ same check every time, and the filing: neither was scored.
 A third test looked at one piece of advice: writing the expected range beside each
 number the next session will check, with rules for when to stop. Also level: every Sonnet and Opus run made every call right.
 [Tasks, answers and scores](proof/with-and-without/).
+
+These tests used version 1.27.0. The short path and the new handoff contents of 1.29.0
+have not been tested this way yet.
 
 ## Limitations
 

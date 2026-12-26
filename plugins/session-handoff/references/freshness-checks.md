@@ -41,7 +41,7 @@
 
     **Wire behavior:**
     - Zero candidates but N ≥ 1 scanned → "clean (N file(s) scanned)" in the summary table
-    - ≥1 candidate → add a **"Stale docs to review"** section to `session_N_handoff.md` with
+    - ≥1 candidate → add a **"Stale docs to review"** section to the handoff with
       `file:line` references and the triggering rule. **Never auto-edit** the flagged docs; the
       human decides what to update.
     - If the resolver fails, or `BASE` is not a real revision (or shares no history with
