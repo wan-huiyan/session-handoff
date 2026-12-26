@@ -28,7 +28,7 @@ the session didn't touch — don't fabricate entries.
 | PR | `#N` — merged / open for review. **If the tracker card was written before the PR existed, say the chip is still owed and go back for it once it merges** |
 | **PR-to-card enumeration (step 25a)** | **REQUIRED — "N PRs merged this session, all N on a card" with the numbers, or the ones you went back and added. Never "the chips look right"** |
 | **Own-work survival check (step 25c)** | **REQUIRED and NOT blankable — "N files + M ledger entries re-verified present on `origin/main` after the last merge", naming what you re-checked. "The PR merged green" is NOT this check** |
-| **Prompt cold-start check (step 25b)** | **REQUIRED — "reads standalone: context section + verified paths + owner-only section", or "no prompt: <reason>"** |
+| **Prompt cold-start check (step 25b)** | **REQUIRED — "rehearsed by a fresh helper: N faults, all mended" (needed when something still runs, another account takes over, or there is more than one stream), or "read by me, standalone: context section + verified paths + owner-only section", or "no prompt: <reason>"** |
 | Git status | All committed and pushed |
 
 > **Six rows are NOT blankable — the usage record, the next-session prompt PATH, the two closing checks, the reverse-lint, and the `show-and-tell` explainer.**
