@@ -20,7 +20,7 @@
       ```
 
       `A..B` compares tip to tip, so everything `main` gained after you branched renders as deletions *you* appear to be making; two dots are right only in the instant after the reset and wrong the moment a parallel session merges — which is exactly the situation this step exists for. `A...B` diffs from the fork point and reproduces what GitHub shows on the PR. Run the deletion line even when the stat looks fine: a branch whose *tree* is stale (a `git reset --soft`, or an old worktree committed with `git add -A`) is still a clean fast-forward reporting 0 commits behind, and the push then replaces `main`'s tree wholesale. Measured: one such PR deleted a 322-line client-facing file while describing itself as a copy fix. This is the one command that sees it.
-    - If uncommitted work is on `main`, create a feature branch first: `git checkout -b feat/sN-description`
+    - If uncommitted work is on `main`, create a feature branch first: `git checkout -b feat/sN-description`. With a dated handoff name, use its short name instead of `sN`, here and in the PR title
 
 21. **Push and create PR:**
     ```bash
@@ -35,7 +35,7 @@
     a. **Launch a review agent** scoped lighter than code review:
        - **Factual accuracy** — cited PR numbers, commit SHAs, issue numbers, tracker IDs all resolve (`gh pr view`, `gh issue view`, `git log <sha> -1`)
        - **Dead-reference check** — every file path / line number / handoff filename mentioned must resolve in current main, OR be explicitly annotated as living on a non-main branch with a `git show <branch>:<path>` recipe. Common trap: predecessor handoff files written on a wip branch that never merged
-       - **Internal consistency** — handoff and next-prompt agree on session number, predecessor refs, branch names, what's done vs deferred
+       - **Internal consistency** — handoff and next-prompt agree on session number or dated name, predecessor refs, branch names, what's done vs deferred
        - **Self-contained next-prompt** — receiver can cold-start; no "see above" or unresolved references
        - **Naming convention** — if `b`/`c` suffix used for parallel-session collision, confirm precedent matches and self-references use the suffixed filename
 

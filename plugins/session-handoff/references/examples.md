@@ -16,7 +16,7 @@
 
 ## Tips
 
-- Start with git log to jog memory about what happened
+- Start with git log to see what happened. Take times from it too, not from memory
 - Check reference files and architectural decisions for staleness
 - If the session had a critical bug, add it to project CLAUDE.md (not just lessons)
 - The next session prompt should be paste-ready — include all context needed to start immediately

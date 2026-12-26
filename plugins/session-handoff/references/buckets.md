@@ -12,7 +12,7 @@ A typical rich session produces artifacts in 3-5 of these 7 buckets simultaneous
 | 3 | `docs/analysis/` | Findings, investigations, diagnostics, discovery write-ups, exploratory analyses | `analysis_<topic>.md`, `discovery_<topic>.md`, `findings_<topic>.md` |
 | 4 | `docs/references/` | New/updated schema, data dictionary, API ref, project-convention doc | `<system>_reference.md`, `data_dictionary.md`, `<topic>_dictionary.md` |
 | 5 | `docs/reviews/` | Review-panel output, peer review, audit report | `review_<topic>.md`, `<topic>_audit_report.md`, `next_stage_<topic>.md` |
-| 6 | `docs/handoffs/` | **Handoff doc always**; next-session prompt **always, whenever there is any next work at all** — written or REFRESHED, never merely cited (Phase 3 step 17). Skip only when you would recommend no concrete next task, and then SAY so; optional parallel prompts | `session_N_handoff.md`, `session_N+1_prompt.md`, `session_N+1b_<topic>_prompt.md` |
+| 6 | `docs/handoffs/` | **Handoff doc always**; next-session prompt **always, whenever there is any next work at all** — written or REFRESHED, never merely cited (Phase 3 step 17). Skip only when you would recommend no concrete next task, and then SAY so; optional parallel prompts | `session_N_handoff.md`, `session_N+1_prompt.md`, `session_N+1b_<topic>_prompt.md`; dated names when more than one session is at work (`SKILL.md` step 2) |
 | 7 | `docs/deliverables/` | External-facing artifact (client draft, published output, slide deck, PDF, XLSX) | Keep original extension; add a `.provenance.md` sibling if the artifact was generated |
 
 **Reserved top-level file**: only `docs/README.md`. No other loose files at `docs/*`.

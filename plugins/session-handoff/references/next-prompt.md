@@ -2,7 +2,7 @@
 
 ### Phase 3: Prepare (next session)
 
-17. **Prepare the next session prompt — ALWAYS, if there is any next work at all** -> `docs/handoffs/session_N+1_prompt.md`
+17. **Prepare the next session prompt — ALWAYS, if there is any next work at all** -> `docs/handoffs/session_N+1_prompt.md`, or the dated name from `SKILL.md` step 2
 
     **PREPARING IT IS PART OF THE HANDOFF. Pointing at a prompt that already exists
     does NOT count** (owner's instruction, 2026-08-04: *"please always prep next
@@ -39,6 +39,7 @@
 
     **Naming convention:** `session_N+1_prompt.md` (primary) + `session_N+1b_[topic]_prompt.md` (parallel).
     Use a short descriptive suffix like `_card_redesign` or `_cleanup`.
+    With dated names each stream has its own: `session_YYYY-MM-DD_card-redesign_prompt.md`.
 
     **Each parallel prompt must include:**
     - Its own branch name (e.g., `feat/s71-search-v2` vs `feat/s71b-card-redesign`)

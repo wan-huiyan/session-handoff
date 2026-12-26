@@ -36,7 +36,8 @@ ADRs, and optionally a consolidated plan. All files are committed and pushed.
 ### Scope Boundaries
 
 - **Use this skill when** wrapping up a work session or consolidating after parallel sessions
-- **Do NOT use for** mid-session progress updates (just use git commits)
+- **Do NOT use for** mid-session progress updates (just use git commits), unless a limit may cut
+  the session off: then keep the living note from the short path in `SKILL.md`
 - **Counterpart:** run `memory-hygiene` after 10+ sessions or when `docs/` has drifted. It cleans
   persistent memory and audits `docs/` against the same seven folders
 - **Hand off to** `memory-hygiene` for deep memory cleanup beyond what Phase 4 covers, and for
