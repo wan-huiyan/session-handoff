@@ -1,4 +1,4 @@
-# Rehearse the handover (step 5)
+# Rehearse the handover (step 5), and look once more (step 8)
 
 You wrote the prompt, so you can't read it as a stranger: you fill its gaps without noticing. Let somebody try it who knows nothing.
 
@@ -38,7 +38,7 @@ If you hand over several live streams, or a usage limit is near, and the `agent-
 
 Helpers and tests come back after the handoff is written, and a session that says "finished" has only finished its turn. One coordinator had a note for every stream and called the handoff complete. The user asked, "have we checked all background tasks?" It had checked its own; eight other sessions still had programs running.
 
-1. **List what still runs, in every session on this computer.** If the `agent-traffic-control` plugin is installed, run the `what_still_runs.py` of its usage-limit skill. Otherwise follow each session's program number through `ps -Ao pid,ppid,etime,command`.
+1. **List what still runs, in every session on this computer.** If the `agent-traffic-control` plugin is installed, run the `what_still_runs.py` of its usage-limit skill (from 2.12.0 on). Its EARLY lines may be tool servers or work: look. Otherwise follow each session's program number through `ps -Ao pid,ppid,etime,command`.
 2. **For each one write:** what it is, what is saved so far, what is lost if it stops, the command that starts it again. What hands out turns or places to the others comes first.
 3. **Let short jobs finish** and add their results. A long one that saves as it goes needn't hold anybody up.
 4. **Read the git block of step 1 again** in every folder the sessions used, then put what is new into items 1 to 6, commit and push.
