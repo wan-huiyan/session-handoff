@@ -1,7 +1,7 @@
 ---
 name: session-handoff
 description: "Write the end-of-session handoff and the next session's prompt, then check that every path in them exists and that merged work is still on main. Use when the user says 'wrap up', 'hand over', 'write handoff', 'create handoff', 'session handoff', 'end of session', 'consolidate handoffs', 'what's the current state' or 'start here document', when a long session ends, or when a usage limit or a full context window is near."
-version: 1.29.0
+version: 1.30.0
 ---
 
 # Session Handoff
@@ -63,7 +63,7 @@ same N. Keep the start and the ending, because the start-up hook looks for them.
 1. What was completed, with PR numbers, test counts and key figures
 2. What remains, in priority order, with file paths
 3. Blockers: what is stuck, waiting or failed. What still runs (program, timer, remote
-   job): the exact command to start it again, and whether it ends with you. What a
+   job): the command to restart it, what is saved, whether it ends with you. What a
    guard or a person refused, written as refused, not as "to do". Promises to other
    sessions, with dates
 4. Key decisions: Decision | Resolution | Rationale. The owner's words with date and
@@ -113,11 +113,11 @@ message. A small next task and plenty of room: do it now.
 | `references/follow-up-issues.md` | new follow-ups stay unfinished | step 2 |
 | `references/next-prompt.md` | the next work splits into streams | step 3 |
 | `references/owner-decisions.md` | something only the owner can answer | step 3 |
-| `references/cheaper-model.md` | the next session will run on a cheaper model | step 3 |
+| `references/cheaper-model.md` | the next session runs on a cheaper model | step 3 |
 | `references/consolidate.md` | 3+ handoff documents exist, or the user asks | before the commit |
 | `references/recap.md` | a finding matters to a non-specialist, or a user can see what shipped | page before the commit, chat recap last |
-| `references/owner-extras.md` | `~/.claude/usage-tracking/` exists, or an explainer-page or tick-box-page skill is in your skill list or under `~/.claude` | step 2 |
-| `references/rehearse.md` | something still runs, another account or person takes over, or there are several streams | step 5 |
+| `references/owner-extras.md` | `~/.claude/usage-tracking/` exists, or an explainer-page or tick-box-page skill is installed | step 2 |
+| `references/rehearse.md` | something still runs, another account or person takes over, or there are several streams | steps 5 and 8 |
 | `references/label-audit.md` | the label audit in step 5 does not exit 0 | step 5 |
 | `references/commit-and-merge.md` | the branch was already merged, or the PR holds only handoff documents | step 6 |
 | `references/freshness-checks.md` | **always**: the doc lint reports its own skip. Also if a `SKILL.md` changed | after step 6 |
@@ -207,15 +207,16 @@ check. Report that, not "clean".
 
 ## 8. Report
 
-Fill the table in `references/summary-table.md`. Its required rows are never
-blank: write "skipped: reason" where a step did not run.
+First the last look, if anything runs (`references/rehearse.md`).
+Fill the table in `references/summary-table.md`. Required rows are never blank:
+"skipped: reason" where a step did not run.
 
-**End with the prompt's repo-relative path, alone in a fenced block**, to paste.
-Run `ls` on it first. In the line above, give the full path of the folder to start in.
+**End with the prompt's repo-relative path, alone in a fenced block**.
+Run `ls` on it first. In the line above, give the full path of the start folder.
 
 ```
 docs/handoffs/session_N+1_prompt.md
 ```
 
-No prompt: put `no next-session prompt: stream closed` in the same block. More
-than one: the first to run goes first, each in its own block.
+No prompt: put `no next-session prompt: stream closed` in the same block. Several:
+the first to run first, each in its own block.
